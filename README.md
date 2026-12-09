@@ -31,7 +31,7 @@ Fields posted:
 `reference` (Referred by) is no longer sent.
 
 All fields are required, including the consent box. Validation matches the previous form:
-names are letters only, phone is a 10-digit number or `+CC-number`, pincode is 6 digits.
+names are letters only, phone is exactly 10 digits (digits only), age is 18 to 100, pincode is 6 digits.
 
 ## Booking window
 
