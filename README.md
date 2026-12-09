@@ -53,7 +53,7 @@ The guide lists the 8 test groups in the package, 71 tests in all: Liver Profile
 
 ## Support
 
-The form and the guide both point people to support@supershyft.com for questions about bookings, reports and consults.
+The form and the guide both point people to support@supershyft.com for questions about bookings, reports and consults, and to harsh@thearkwell.com for anything else. Both addresses are also in the footer.
 
 ## Content to confirm
 
