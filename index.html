@@ -171,6 +171,131 @@
 
         .hero-note svg { flex: none; }
 
+        .hero-notes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+
+        .hero-notes .hero-note { margin-top: 0; }
+
+        .hero-link {
+            display: inline-flex; align-items: center; gap: 6px;
+            margin-top: 18px; min-height: 44px;
+            color: var(--butter); font-weight: 700; font-size: 15px;
+            text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px;
+        }
+
+        .hero-link:hover { text-decoration-thickness: 2px; }
+
+        /* ---------- Consent & after-booking ---------- */
+        .consent-field { margin-bottom: 14px; }
+
+        .consent {
+            position: relative;
+            display: flex; gap: 12px; align-items: flex-start;
+            font-size: 15px; line-height: 1.5; color: var(--ink);
+            cursor: pointer;
+        }
+
+        .consent input { position: absolute; left: 0; top: 1px; width: 24px; height: 24px; margin: 0; opacity: 0; cursor: pointer; }
+
+        .consent .box {
+            flex: none; display: grid; place-items: center;
+            width: 24px; height: 24px; margin-top: 1px;
+            border: 1.5px solid var(--line-strong); border-radius: 7px; background: #fff;
+            transition: background-color .15s, border-color .15s, box-shadow .15s;
+        }
+
+        .consent .box::after {
+            content: ""; width: 11px; height: 6px; margin-top: -3px;
+            border-left: 2.5px solid var(--butter); border-bottom: 2.5px solid var(--butter);
+            transform: rotate(-45deg) scale(0); transition: transform .15s;
+        }
+
+        .consent:hover .box { border-color: var(--sangria); }
+
+        .consent input:checked + .box { background: var(--sangria); border-color: var(--sangria); }
+
+        .consent input:checked + .box::after { transform: rotate(-45deg) scale(1); }
+
+        .consent input:focus-visible + .box { box-shadow: 0 0 0 4px rgba(107, 30, 46, .18); }
+
+        .field.invalid .consent .box { border-color: var(--error); }
+
+        .privacy-note {
+            display: flex; gap: 10px; align-items: flex-start;
+            margin: 0 0 22px; padding: 12px 14px;
+            border-radius: var(--radius); background: #fff; border: 1px solid var(--line);
+            font-size: 13.5px; line-height: 1.5; color: var(--ink-70);
+        }
+
+        .privacy-note svg { flex: none; margin-top: 2px; color: var(--sangria); }
+
+        .privacy-note strong { color: var(--ink); }
+
+        .after-booking {
+            display: flex; gap: 10px; align-items: flex-start; justify-content: center;
+            margin: 16px auto 0; max-width: 560px;
+            font-size: 14px; line-height: 1.5; color: var(--ink-70);
+        }
+
+        .after-booking svg { flex: none; margin-top: 2px; color: var(--sangria); }
+
+        .after-booking strong { color: var(--ink); }
+
+        /* ---------- What to expect (overview) ---------- */
+        .overview { margin-top: 24px; padding: 36px 40px 40px; }
+
+        .ov-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+
+        .ov-head h3 {
+            margin: 0; font-family: var(--font-head); font-weight: 400; text-transform: uppercase;
+            font-size: 32px; line-height: 1; color: var(--sangria);
+        }
+
+        .ov-head p { margin: 6px 0 0; font-size: 15px; color: var(--ink-55); }
+
+        .ov-list {
+            list-style: none; margin: 0; padding: 0;
+            display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+        }
+
+        .ov-item:last-child { grid-column: 1 / -1; }
+
+        @media (min-width: 900px) {
+            .ov-list { grid-template-columns: repeat(6, 1fr); }
+            .ov-item { grid-column: span 2; }
+            .ov-item:nth-child(4), .ov-item:nth-child(5) { grid-column: span 3; }
+        }
+
+        @media (max-width: 640px) {
+            .ov-list { grid-template-columns: 1fr; }
+        }
+
+        .ov-item {
+            display: flex; gap: 14px; align-items: flex-start;
+            padding: 16px; border: 1.5px solid var(--line); border-radius: 16px; background: var(--field);
+        }
+
+        .ov-icon {
+            flex: none; display: grid; place-items: center;
+            width: 40px; height: 40px; border-radius: 50%;
+            background: var(--sangria-tint); color: var(--sangria);
+        }
+
+        .ov-item b { display: block; font-size: 15px; color: var(--ink); }
+
+        .ov-item div span { display: block; margin-top: 2px; font-size: 14px; line-height: 1.45; color: var(--ink-70); }
+
+        .ov-more {
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            min-height: 48px; padding: 0 22px;
+            border: 1.5px solid var(--sangria); border-radius: 999px;
+            color: var(--sangria); font-weight: 700; font-size: 15px; text-decoration: none;
+            transition: background-color .15s;
+        }
+
+        .ov-more:hover { background: var(--sangria-tint); }
+
+        .ov-more:focus-visible, .hero-link:focus-visible { outline: 3px solid var(--sangria); outline-offset: 3px; }
+
         /* ---------- Card ---------- */
         main {
             max-width: calc(var(--wrap) + 2 * var(--gutter));
@@ -784,6 +909,11 @@
             .section { padding: 28px 20px; }
             .flash { margin: 20px 20px 0; }
             .submit-area { padding: 24px 20px 28px; }
+            .overview { padding: 28px 20px; }
+            .ov-head h3 { font-size: 28px; }
+            .ov-more { width: 100%; order: 2; }
+            .ov-head { margin-bottom: 18px; }
+            .after-booking { justify-content: flex-start; }
             .grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px 12px; }
             .grid > :not(.half) { grid-column: 1 / -1; }
             .day { height: 42px; }
@@ -810,6 +940,8 @@
             .eyebrow::after { content: ""; width: 22px; height: 2px; background: var(--butter); border-radius: 2px; }
             .hero-lede { margin-left: auto; margin-right: auto; }
             .hero-note { text-align: left; }
+            .hero-notes { flex-direction: column; }
+            .hero-link { justify-content: center; }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -833,10 +965,19 @@
                 <p class="eyebrow">Bio-AI Health Assessment</p>
                 <h2>Book your health check</h2>
                 <p class="hero-lede">Pick the <strong>date, time and address</strong> that suit you. We'll come to you to collect your sample.</p>
-                <div class="hero-note">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-                    Only open slots are shown. Book early to get the time you want.
+                <div class="hero-notes">
+                    <div class="hero-note">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                        Only open slots are shown. Book early to get the time you want.
+                    </div>
+                    <div class="hero-note">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11Z"/></svg>
+                        Fast for 10–12 hours before your sample. Water is fine.
+                    </div>
                 </div>
+                <a class="hero-link" href="what-to-expect.html">New to the Bio-AI Health Check? See what to expect
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                </a>
             </div>
         </div>
     </header>
@@ -997,14 +1138,64 @@
             </section>
 
             <div class="submit-area">
+                <div class="field consent-field">
+                    <label class="consent">
+                        <input type="checkbox" id="consent" name="consent" value="yes" required>
+                        <span class="box" aria-hidden="true"></span>
+                        <span>I agree that ARKWELL can securely share my details with its trusted health partners to carry out this test, and that the Bio-AI system can use my health data to give me personalised health insights.<span class="req" aria-hidden="true">*</span></span>
+                    </label>
+                    <div class="error-message" id="consent_error" aria-live="polite"></div>
+                </div>
+                <p class="privacy-note">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+                    <span><strong>Who sees your results?</strong> Only you, your doctor and nutritionist, and the lab that tests your sample.</span>
+                </p>
                 <p class="form-error" id="formError" role="alert" hidden>A few details need a look. We've marked them above.</p>
                 <button type="submit" class="btn" id="submitBtn">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg>
                     <span>Book appointment</span>
                 </button>
                 <p class="submit-note" id="selectionSummary">Fill in your details and pick a slot to book.</p>
+                <p class="after-booking">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg>
+                    <span>After booking, you'll get your <strong>Bio-AI report in the app</strong>, and you can <strong>reschedule from the app</strong> if plans change.</span>
+                </p>
             </div>
         </form>
+
+        <section class="card overview" id="overview" aria-labelledby="ov-title">
+            <div class="ov-head">
+                <div>
+                    <h3 id="ov-title">What to expect</h3>
+                    <p>A quick look at your Bio-AI Health Check.</p>
+                </div>
+                <a class="ov-more" href="what-to-expect.html">See the full guide
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                </a>
+            </div>
+            <ol class="ov-list">
+                <li class="ov-item">
+                    <span class="ov-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11Z"/></svg></span>
+                    <div><b>Fast for 10–12 hours</b><span>Have dinner, then only water until your sample is collected.</span></div>
+                </li>
+                <li class="ov-item">
+                    <span class="ov-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/></svg></span>
+                    <div><b>Full body check with vitamins</b><span>One blood sample, collected at your home.</span></div>
+                </li>
+                <li class="ov-item">
+                    <span class="ov-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></span>
+                    <div><b>Health questionnaire in the app</b><span>About your lifestyle, nutrition and family history.</span></div>
+                </li>
+                <li class="ov-item">
+                    <span class="ov-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M4 19h16M8 15l3-4 3 2 5-6"/></svg></span>
+                    <div><b>Bio-AI report in 24–48 hours</b><span>Clear, personalised insights, right in the app.</span></div>
+                </li>
+                <li class="ov-item">
+                    <span class="ov-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.5A8 8 0 1 1 21 12Z"/></svg></span>
+                    <div><b>Doctor and nutrition consult</b><span>Go through your report and next steps, in the app.</span></div>
+                </li>
+            </ol>
+        </section>
     </main>
 
     <footer>
@@ -1236,12 +1427,13 @@
                     return d < cal.minDate() || d > cal.maxDate() ? 'Please pick one of the available dates.' : '';
                 }
                 if (field === 'time_slot') return value ? '' : (dateInput.value ? 'Please pick a time slot.' : 'Pick a date first, then a time slot.');
+                if (field === 'consent') return value ? '' : 'Please tick the box to agree before booking.';
 
                 if (!value.trim()) return field === 'gender' ? 'Please choose an option.' : `Please add your ${LABELS[field]}.`;
                 return isValidFormat(field, value) ? '' : FORMAT_MSG[field];
             }
 
-            const REQUIRED = ['first_name', 'last_name', 'phone', 'email', 'age', 'gender', 'address_line1', 'address_line2', 'city', 'pin_code', 'appointment_date', 'time_slot'];
+            const REQUIRED = ['first_name', 'last_name', 'phone', 'email', 'age', 'gender', 'address_line1', 'address_line2', 'city', 'pin_code', 'appointment_date', 'time_slot', 'consent'];
 
             function validateAll() {
                 const data = new FormData(form);
