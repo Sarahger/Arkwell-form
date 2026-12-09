@@ -1000,7 +1000,7 @@
 
                     <div class="field">
                         <label for="phone">Phone number<span class="req" aria-hidden="true">*</span></label>
-                        <input class="input" type="tel" id="phone" name="phone" required autocomplete="tel" inputmode="tel" placeholder="10-digit mobile number">
+                        <input class="input" type="tel" id="phone" name="phone" required autocomplete="tel-national" inputmode="numeric" pattern="[0-9]{10}" placeholder="10-digit mobile number">
                         <div class="error-message" id="phone_error" aria-live="polite"></div>
                     </div>
 
@@ -1012,7 +1012,7 @@
 
                     <div class="field">
                         <label for="age">Age<span class="req" aria-hidden="true">*</span></label>
-                        <input class="input" type="number" id="age" name="age" step="1" min="1" required inputmode="numeric" placeholder="Your age in years">
+                        <input class="input" type="text" id="age" name="age" required inputmode="numeric" pattern="[0-9]*" maxlength="3" placeholder="18 to 100 years">
                         <div class="error-message" id="age_error" aria-live="polite"></div>
                     </div>
 
@@ -1610,9 +1610,9 @@
             const FORMAT_MSG = {
                 first_name: 'Please use letters only.',
                 last_name: 'Please use letters only.',
-                phone: 'Enter a 10-digit mobile number, or +country code-number (e.g. +91-9876543210).',
+                phone: 'Enter a 10-digit mobile number, digits only.',
                 email: 'That email doesn’t look right. Please check it.',
-                age: 'Please enter your age as a whole number.',
+                age: 'Age must be between 18 and 100.',
                 gender: 'Please choose an option.',
                 address_line1: 'Please add your house / flat no. and street.',
                 city: 'Please use letters only.',
@@ -1626,12 +1626,9 @@
                 switch (field) {
                     case 'first_name':
                     case 'last_name': return /^[a-zA-Z\s'-]+$/.test(v);
-                    case 'phone': {
-                        const p = v.replace(/\s/g, '');
-                        return p.startsWith('+') ? /^\+\d{1,3}-\d+$/.test(p) : /^[1-9]\d{9}$/.test(p);
-                    }
+                    case 'phone': return /^\d{10}$/.test(v);
                     case 'email': return /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(v);
-                    case 'age': return /^\d+$/.test(v) && parseInt(v, 10) > 0;
+                    case 'age': return /^\d{1,3}$/.test(v) && +v >= 18 && +v <= 100;
                     case 'gender': return v === 'M' || v === 'F';
                     case 'city':
                     case 'state':
@@ -1708,6 +1705,16 @@
 
             // Keep pincode / age digits only
             $('pin_code').addEventListener('input', (e) => { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 6); });
+
+            // Phone: digits only, 10 at most. A pasted "+91 98765 43210" keeps its last 10 digits.
+            $('phone').addEventListener('input', (e) => {
+                let d = e.target.value.replace(/\D/g, '');
+                if (d.length > 10) d = e.inputType === 'insertFromPaste' ? d.slice(-10) : d.slice(0, 10);
+                e.target.value = d;
+            });
+
+            // Age: whole numbers only
+            $('age').addEventListener('input', (e) => { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 3); });
 
             // If address/gender changes after a date was picked, clear stale lat/lng/zone and reload slots
             let addressReloadTimer = null;
