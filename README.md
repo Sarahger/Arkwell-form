@@ -9,6 +9,7 @@ Booking form for the Bio-AI Health Assessment, in the ARKWELL brand
 | --- | --- |
 | `index.html` | The live form. Drop-in replacement for the current booking page on the SuperShyft backend. |
 | `what-to-expect.html` | The full guide: fasting, what's tested, the in-app health assessment, the Bio-AI report, consults, rescheduling and who sees results. Linked from the form. |
+| `images/` | Screens used on `what-to-expect.html`: two from this booking form (`book-*.webp`) and one per health assessment section from the app (`assess-*.webp`). Keep this folder next to `what-to-expect.html`. |
 | `preview.html` | Self-contained interactive mockup of both pages (switch with `#book` / `#what-to-expect`). Time slots are simulated and nothing is submitted. Fonts are embedded, so it opens offline. |
 
 ## How `index.html` talks to the backend
@@ -46,10 +47,14 @@ Change `bookableDays` in `index.html` to widen or narrow the window.
   `index.html` loads each family with its own `<link>`: Fontshare returns the wrong font when both are in one request.
 - The ARKWELL wordmark is set in Tanker. Swap in the official logo file when available.
 
+## Support
+
+The form and the guide both point people to support@supershyft.com for questions about bookings, reports and consults.
+
 ## Content to confirm
 
 These are placeholders until the real details are in:
 
-- The app screens on `what-to-expect.html` are illustrations. Replace them with real app screenshots.
+- Steps 1 and 4 on `what-to-expect.html` use real screens. Steps 5 and 6 (report, consult) still use drawn illustrations. Replace them with real app screenshots when ready.
 - The list of tests under "What's tested" is a sample. Replace it with the actual package list.
 - The consent wording and the "who sees your results" list should be checked by whoever owns privacy and legal.

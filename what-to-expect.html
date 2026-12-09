@@ -77,11 +77,11 @@
         /* Journey */
         .g-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; }
         .g-step {
-            display: grid; grid-template-columns: minmax(0, 1fr) 236px; gap: 32px; align-items: center;
+            display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 32px; align-items: center;
             padding: 32px; background: #fff; border: 1px solid var(--line); border-radius: 22px;
             box-shadow: 0 18px 40px -28px rgba(107, 30, 46, .35);
         }
-        .g-step:nth-child(even) { grid-template-columns: 236px minmax(0, 1fr); }
+        .g-step:nth-child(even) { grid-template-columns: 260px minmax(0, 1fr); }
         .g-step:nth-child(even) .g-phone-wrap { order: -1; }
         .g-num { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--sangria); color: var(--butter); font-family: var(--font-head); font-size: 20px; }
         .g-step h3 { margin: 14px 0 8px; font-family: var(--font-head); font-weight: 400; text-transform: uppercase; font-size: 28px; line-height: 1; color: var(--sangria); }
@@ -135,6 +135,41 @@
         .g-avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--sangria-tint); display: grid; place-items: center; color: var(--sangria); flex: none; }
         .g-note { font-size: 11px; color: var(--ink-55); text-align: center; }
 
+        /* Steps with real screens */
+        .g-step.g-pair { grid-template-columns: minmax(0, 1fr) auto; }
+        .g-step.g-wide { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+        .g-step.g-wide p { max-width: 640px; }
+        .g-gallery { min-width: 0; }
+        .g-gallery-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 40px; margin-bottom: 10px; }
+        .g-gallery-label { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-55); }
+        .g-arrows { display: flex; gap: 8px; }
+        .g-arrows[hidden] { display: none; }
+        .g-arrows button { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border-radius: 50%; border: 1.5px solid var(--line-strong); background: #fff; color: var(--sangria); cursor: pointer; }
+        .g-arrows button:hover:not(:disabled) { background: var(--sangria-tint); }
+        .g-arrows button:disabled { opacity: .35; cursor: default; }
+        .g-arrows button:focus-visible, .g-shots:focus-visible { outline: 3px solid var(--sangria); outline-offset: 3px; }
+        .g-shots { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 4px; padding: 4px 4px 14px; margin: 0 -4px; overscroll-behavior-x: contain; border-radius: 8px; }
+        .g-shot { flex: none; width: 200px; margin: 0; scroll-snap-align: start; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+        .g-pair .g-shot { width: 176px; }
+        .g-pair .g-shot:first-child { margin-left: auto; }
+        .g-pair .g-shot:last-child { margin-right: auto; }
+        .g-shot .g-phone { width: 100%; height: auto; padding: 7px; border-radius: 30px; }
+        .g-shot img { display: block; width: 100%; height: auto; border-radius: 23px; background: #100E18; }
+        .g-shot figcaption { text-align: center; font-size: 13px; line-height: 1.35; color: var(--ink-55); }
+        .g-shot figcaption b { display: block; margin-bottom: 2px; font-size: 15px; color: var(--ink); }
+
+        /* Simple timelines for steps without screens */
+        .g-visual { padding: 22px 20px; border-radius: 20px; background: var(--linen); border: 1px solid var(--line); }
+        .g-step:nth-child(even) .g-visual { order: -1; }
+        .g-visual-title { margin: 0 0 18px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--sangria); }
+        .g-flow { position: relative; list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; }
+        .g-flow::before { content: ""; position: absolute; left: 19px; top: 20px; bottom: 20px; border-left: 2px dashed rgba(107, 30, 46, .28); }
+        .g-flow li { position: relative; display: flex; align-items: center; gap: 14px; }
+        .g-flow-ico { flex: none; position: relative; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #fff; border: 1.5px solid var(--line-strong); color: var(--sangria); }
+        .g-flow .hl .g-flow-ico { background: var(--sangria); border-color: var(--sangria); color: var(--butter); }
+        .g-flow b { display: block; font-size: 15px; line-height: 1.25; color: var(--ink); }
+        .g-flow li div span { display: block; margin-top: 2px; font-size: 13.5px; line-height: 1.35; color: var(--ink-70); }
+
         /* Tests */
         .g-tests { display: flex; flex-wrap: wrap; gap: 10px; }
         .g-test { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; background: #fff; border: 1px solid var(--line); font-weight: 500; font-size: 15px; }
@@ -160,6 +195,9 @@
             border-radius: 999px; background: var(--butter); color: var(--sangria); font-weight: 700; font-size: 17px; text-decoration: none;
         }
         .g-cta a:hover { background: #F7E7A6; }
+        .g-cta .g-help { margin: 22px auto 0; font-size: 15px; line-height: 1.55; color: rgba(248, 241, 231, .85); }
+        .g-cta .g-help a { display: inline; width: auto; height: auto; padding: 0; background: none; border-radius: 0; color: var(--butter); font-weight: 700; font-size: inherit; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+        .g-cta .g-help a:hover { background: none; color: #F7E7A6; }
 
         .g-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 32px 0 48px; font-size: 14px; color: var(--ink-70); }
         .g-foot a { color: inherit; }
@@ -172,7 +210,9 @@
         @media (max-width: 860px) {
             .g-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .g-step, .g-step:nth-child(even) { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-            .g-step:nth-child(even) .g-phone-wrap { order: 0; }
+            .g-step:nth-child(even) .g-phone-wrap, .g-step:nth-child(even) .g-visual { order: 0; }
+            .g-step.g-pair { grid-template-columns: minmax(0, 1fr); }
+            .g-pair .g-shot { width: 200px; }
             .g-two { grid-template-columns: minmax(0, 1fr); }
         }
 
@@ -187,6 +227,7 @@
             .g-h2 { font-size: 30px; }
             .g-step { padding: 24px 20px; }
             .g-step h3 { font-size: 24px; }
+            .g-shot, .g-pair .g-shot { width: min(62vw, 220px); }
             .g-panel { padding: 22px 20px; }
             .g-cta { padding: 32px 20px; }
             .g-cta a { width: 100%; }
@@ -222,7 +263,7 @@
                 <div class="g-fact"><b>10–12 hrs</b><span>Fasting before your sample</span></div>
                 <div class="g-fact"><b>Full body</b><span>Blood tests, with vitamins</span></div>
                 <div class="g-fact"><b>24–48 hrs</b><span>Until your Bio-AI report is ready</span></div>
-                <div class="g-fact"><b>In the app</b><span>Questionnaire, report and consults</span></div>
+                <div class="g-fact"><b>In the app</b><span>Assessment, report and consults</span></div>
             </div>
         </div>
     </div>
@@ -233,33 +274,25 @@
             <p class="g-sub">Six simple steps. Most of it happens in the app, so you can do it from home, at your own pace.</p>
 
             <ol class="g-steps">
-                <li class="g-step">
+                <li class="g-step g-pair">
                     <div>
                         <span class="g-num">1</span>
                         <h3>Book your slot</h3>
-                        <p>Pick a day in the next week and a one-hour time slot that suits you, plus the address where we should collect your sample.</p>
+                        <p>Booking takes two quick parts on the ARKWELL booking page. First, tell us <strong>who the test is for</strong> and the address where we should collect the sample. Then pick a day in the next week and a <strong>one-hour time slot</strong> that suits you.</p>
                         <p>Our phlebotomist (sample collector) can arrive <strong>any time within your slot</strong>, not always right at the start.</p>
                     </div>
-                    <div class="g-phone-wrap">
-                        <div class="g-phone"><div class="g-screen">
-                            <div class="g-bar">BOOK <i></i></div>
-                            <div class="g-body">
-                                <div class="g-card">
-                                    <div class="g-label">December</div>
-                                    <div class="g-cal">
-                                        <span>8</span><span>9</span><span>10</span><span class="on">11</span><span class="on">12</span><span class="on sel">13</span><span class="on">14</span>
-                                        <span class="on">15</span><span class="on">16</span><span class="on">17</span><span>18</span><span>19</span><span>20</span><span>21</span>
-                                    </div>
-                                </div>
-                                <div class="g-label">Time slot</div>
-                                <div class="g-chips">
-                                    <div class="g-chip sel">7:00 – 8:00 AM</div><div class="g-chip">8:00 – 9:00 AM</div>
-                                    <div class="g-chip">9:00 – 10:00 AM</div><div class="g-chip">10:00 – 11:00 AM</div>
-                                </div>
-                                <div class="g-btn">Book appointment</div>
-                            </div>
-                        </div></div>
-                        <span class="g-note">Illustration · real app screen to come</span>
+                    <div class="g-gallery">
+                        <div class="g-gallery-head"><span class="g-gallery-label">The booking page</span><div class="g-arrows" data-shots="g-book-shots"><button type="button" aria-label="Previous screen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><button type="button" aria-label="Next screen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div></div>
+                        <div class="g-shots" id="g-book-shots" role="region" tabindex="0" aria-label="Screens from the booking page">
+                            <figure class="g-shot">
+                                <div class="g-phone"><img src="images/book-about-you.webp" alt="The About you part of the booking form, with name, phone, email, age and gender filled in" width="480" height="1018" loading="lazy"></div>
+                                <figcaption><b>About you</b>Your details and address</figcaption>
+                            </figure>
+                            <figure class="g-shot">
+                                <div class="g-phone"><img src="images/book-date-time.webp" alt="The Pick a date and time part of the booking form, with 13 December and the 7:00 to 8:00 AM slot selected" width="480" height="1018" loading="lazy"></div>
+                                <figcaption><b>Date &amp; time</b>A day, then a slot</figcaption>
+                            </figure>
+                        </div>
                     </div>
                 </li>
 
@@ -274,19 +307,13 @@
                             <span>Take regular medicines? Ask your doctor whether to take them before the test.</span>
                         </div>
                     </div>
-                    <div class="g-phone-wrap">
-                        <div class="g-phone"><div class="g-screen">
-                            <div class="g-bar">TODAY <i></i></div>
-                            <div class="g-body">
-                                <div class="g-label">Fasting timer</div>
-                                <div class="g-ring"><b>10:30<small>hours fasted</small></b></div>
-                                <div class="g-card">
-                                    <div class="g-big">Collection at 7:00 – 8:00 AM</div>
-                                    <div class="g-cap">Only water until then</div>
-                                </div>
-                            </div>
-                        </div></div>
-                        <span class="g-note">Illustration · real app screen to come</span>
+                    <div class="g-visual">
+                        <p class="g-visual-title">The night before</p>
+                        <ol class="g-flow">
+                            <li><span class="g-flow-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 0-3 2-3 5s1 4 3 4v9"/></svg></span><div><b>8:00 PM</b><span>Your usual dinner</span></div></li>
+                            <li class="hl"><span class="g-flow-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg></span><div><b>Overnight</b><span>Only water, about 11 hours</span></div></li>
+                            <li><span class="g-flow-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11Z"/></svg></span><div><b>7:00 – 8:00 AM</b><span>Sample collected at home</span></div></li>
+                        </ol>
                     </div>
                 </li>
 
@@ -300,50 +327,55 @@
                             <li>Keep your phone nearby in case the collector calls on the way.</li>
                         </ul>
                     </div>
-                    <div class="g-phone-wrap">
-                        <div class="g-phone"><div class="g-screen">
-                            <div class="g-bar">VISIT <i></i></div>
-                            <div class="g-body">
-                                <div class="g-card g-row">
-                                    <div class="g-avatar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div>
-                                    <div style="flex:1"><div class="g-big">Your phlebotomist</div><div class="g-cap">On the way</div></div>
-                                </div>
-                                <div class="g-card"><div class="g-label">Slot</div><div class="g-big">Sun, 13 Dec · 7:00 – 8:00 AM</div></div>
-                                <div class="g-card"><div class="g-label">Address</div><div class="g-big">Flat 4B, 12 MG Road</div><div class="g-cap">Jaipur 302001</div></div>
-                                <div class="g-btn">Call collector</div>
-                            </div>
-                        </div></div>
-                        <span class="g-note">Illustration · real app screen to come</span>
+                    <div class="g-visual">
+                        <p class="g-visual-title">On the day</p>
+                        <ol class="g-flow">
+                            <li><span class="g-flow-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg></span><div><b>On the way</b><span>The collector may call you</span></div></li>
+                            <li><span class="g-flow-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b>Within your slot</b><span>They arrive any time in it</span></div></li>
+                            <li class="hl"><span class="g-flow-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11Z"/></svg></span><div><b>Quick sample</b><span>Taken at your home</span></div></li>
+                            <li><span class="g-flow-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/></svg></span><div><b>To the lab</b><span>Your sample gets tested</span></div></li>
+                        </ol>
                     </div>
                 </li>
 
-                <li class="g-step">
+                <li class="g-step g-wide">
                     <div>
                         <span class="g-num">4</span>
                         <h3>Your health assessment in the app</h3>
-                        <p>Fill in a short questionnaire in the app about your:</p>
-                        <ul class="g-points">
-                            <li><strong>Lifestyle</strong>: sleep, activity, stress, smoking and alcohol</li>
-                            <li><strong>Nutrition</strong>: what and how you usually eat</li>
-                            <li><strong>Family history</strong>: conditions that run in your family</li>
-                        </ul>
+                        <p>Fill in a short health assessment in the app. It has <strong>5 sections</strong>:</p>
+                        <ol class="g-points">
+                            <li><strong>Family history</strong>: where you&#39;ve lived and health conditions in your family</li>
+                            <li><strong>Lifestyle &amp; habits</strong>: your daily routine, like how long you sit and how active you are</li>
+                            <li><strong>Nutrition</strong>: what you eat and drink, like how much water you have in a day</li>
+                            <li><strong>Vitals</strong>: your blood pressure, if you know it</li>
+                            <li><strong>Anthropometry</strong>: your body measurements, like height, weight, waist and hip size</li>
+                        </ol>
                         <p style="margin-top:12px">Bio-AI reads your answers alongside your blood results, so your insights fit you, not just the numbers.</p>
                     </div>
-                    <div class="g-phone-wrap">
-                        <div class="g-phone"><div class="g-screen">
-                            <div class="g-bar">ASSESSMENT <i></i></div>
-                            <div class="g-body">
-                                <div class="g-row"><span class="g-label">Lifestyle</span><span class="g-cap">6 of 10</span></div>
-                                <div class="g-prog"><i></i></div>
-                                <div class="g-big" style="margin-top:6px">How many hours do you usually sleep?</div>
-                                <div class="g-opt">Less than 5</div>
-                                <div class="g-opt">5 to 6</div>
-                                <div class="g-opt sel">7 to 8</div>
-                                <div class="g-opt">More than 8</div>
-                                <div class="g-btn">Next</div>
-                            </div>
-                        </div></div>
-                        <span class="g-note">Illustration · real app screen to come</span>
+                    <div class="g-gallery">
+                        <div class="g-gallery-head"><span class="g-gallery-label">Screens from the app</span><div class="g-arrows" data-shots="g-assess-shots"><button type="button" aria-label="Previous screen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><button type="button" aria-label="Next screen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div></div>
+                        <div class="g-shots" id="g-assess-shots" role="region" tabindex="0" aria-label="App screens for the 5 assessment sections">
+                            <figure class="g-shot">
+                                <div class="g-phone"><img src="images/assess-family-history.webp" alt="The Family History section asking where you have lived most of your life, with Inland and Coastal options" width="480" height="1018" loading="lazy"></div>
+                                <figcaption><b>Family history</b>Section 1 of 5</figcaption>
+                            </figure>
+                            <figure class="g-shot">
+                                <div class="g-phone"><img src="images/assess-lifestyle.webp" alt="The Lifestyle and Habits section asking how long you sit each day, answered with a dial" width="480" height="1018" loading="lazy"></div>
+                                <figcaption><b>Lifestyle &amp; habits</b>Section 2 of 5</figcaption>
+                            </figure>
+                            <figure class="g-shot">
+                                <div class="g-phone"><img src="images/assess-nutrition.webp" alt="The Nutrition Log section asking how many glasses of water you drink a day, with 4 glasses selected" width="480" height="1018" loading="lazy"></div>
+                                <figcaption><b>Nutrition</b>Section 3 of 5</figcaption>
+                            </figure>
+                            <figure class="g-shot">
+                                <div class="g-phone"><img src="images/assess-vitals.webp" alt="The Vitals section asking for systolic and diastolic blood pressure in mmHg, with a Skip option" width="480" height="1018" loading="lazy"></div>
+                                <figcaption><b>Vitals</b>Section 4 of 5</figcaption>
+                            </figure>
+                            <figure class="g-shot">
+                                <div class="g-phone"><img src="images/assess-anthropometry.webp" alt="The Anthropometry section with dials for height, body weight and waist size" width="480" height="1018" loading="lazy"></div>
+                                <figcaption><b>Anthropometry</b>Section 5 of 5</figcaption>
+                            </figure>
+                        </div>
                     </div>
                 </li>
 
@@ -450,6 +482,7 @@
             <a href="index.html">Book your health check
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
             </a>
+            <p class="g-help">Questions about your booking, report or consult?<br>Email us at <a href="mailto:support@supershyft.com">support@supershyft.com</a></p>
         </div>
 
         <div class="g-foot">
@@ -458,6 +491,27 @@
         </div>
     </div>
 </div>
+<script>
+    /* Arrow buttons for the rows of app screens */
+    (function () {
+        document.querySelectorAll('[data-shots]').forEach(function (nav) {
+            var row = document.getElementById(nav.getAttribute('data-shots'));
+            var prev = nav.querySelectorAll('button')[0], next = nav.querySelectorAll('button')[1];
+            function stepSize() { var s = row.querySelector('.g-shot'); return s ? s.getBoundingClientRect().width + 18 : 200; }
+            function update() {
+                var max = row.scrollWidth - row.clientWidth;
+                nav.hidden = max <= 2;
+                prev.disabled = row.scrollLeft <= 2;
+                next.disabled = row.scrollLeft >= max - 2;
+            }
+            prev.addEventListener('click', function () { row.scrollBy({ left: -stepSize(), behavior: 'smooth' }); });
+            next.addEventListener('click', function () { row.scrollBy({ left: stepSize(), behavior: 'smooth' }); });
+            row.addEventListener('scroll', update, { passive: true });
+            if ('ResizeObserver' in window) new ResizeObserver(update).observe(row); else window.addEventListener('resize', update);
+            update();
+        });
+    })();
+</script>
 <!--GUIDE-END-->
 </body>
 
