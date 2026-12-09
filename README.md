@@ -35,9 +35,12 @@ names are letters only, phone is a 10-digit number or `+CC-number`, pincode is 6
 
 ## Booking window
 
-Only 7 days can be picked in the calendar, starting from the first bookable day
+Only 6 days can be picked in the calendar, starting from the first bookable day
 (today + `minimum_days_ahead` from the server). With the default of 2 days,
-on the 9th the 11th to the 17th are open and every other date is disabled.
+on the 9th the 11th to the 16th are open and every other date is disabled.
+
+Time slots show only the start and end time (e.g. "6:00 – 7:00 AM"), with no
+availability label. The API's `HH:MM:SS` times are shown as hours and minutes.
 Change `bookableDays` in `index.html` to widen or narrow the window.
 
 ## Brand

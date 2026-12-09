@@ -675,14 +675,13 @@
 
         .slot-button {
             display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            gap: 2px;
-            padding: 12px 14px;
+            align-items: center;
+            justify-content: center;
+            padding: 13px 14px;
             border: 1.5px solid var(--line-strong);
             border-radius: var(--radius);
             background: #fff;
-            text-align: left;
+            text-align: center;
             cursor: pointer;
             transition: border-color .15s, background-color .15s, color .15s, transform .1s;
         }
@@ -714,29 +713,14 @@
 
         .nw { white-space: nowrap; }
 
-        .slot-availability {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 13px;
-            color: var(--lagoon);
-            font-weight: 500;
-        }
 
-        .slot-availability::before {
-            content: "";
-            width: 6px; height: 6px;
-            border-radius: 50%;
-            background: currentColor;
-        }
 
         .slot-button.selected {
             border-color: var(--sangria);
             background: var(--sangria);
         }
 
-        .slot-button.selected .slot-time,
-        .slot-button.selected .slot-availability { color: var(--butter); }
+        .slot-button.selected .slot-time { color: var(--butter); }
 
         .slot-button.disabled {
             background: transparent;
@@ -746,8 +730,6 @@
         }
 
         .slot-button.disabled .slot-time { color: rgba(42, 20, 24, .35); text-decoration: line-through; }
-
-        .slot-button.disabled .slot-availability { color: rgba(42, 20, 24, .4); }
 
         .slots-empty {
             grid-column: 1 / -1;
@@ -901,10 +883,9 @@
             .grid > :not(.half) { grid-column: 1 / -1; }
             .day { height: 42px; }
             .section-head h3 { font-size: 24px; }
-            /* Phones: one slot per row, time on the left, availability on the right */
+            /* Phones: one slot per row */
             .time-slots-container { grid-template-columns: minmax(0, 1fr); gap: 8px; }
-            .slot-button { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 12px; padding: 13px 14px; }
-            .slot-availability { white-space: nowrap; }
+            .slot-button { padding: 13px 14px; }
             .site-footer { margin-top: 40px; }
             .site-footer-inner { padding: 0 var(--gutter) 24px; }
             .site-footer-top { padding-top: 26px; }
@@ -1328,7 +1309,7 @@
                 view: new Date(),
                 selected: null,
                 minDaysAhead: 2,
-                bookableDays: 7, // only this many days, starting from the first bookable day, can be picked
+                bookableDays: 6, // only this many days, starting from the first bookable day, can be picked
 
                 minDate() {
                     const d = new Date();
@@ -1420,7 +1401,7 @@
             }
 
             function to12h(hhmm) {
-                const m = String(hhmm || '').trim().match(/^(\d{1,2}):(\d{2})$/);
+                const m = String(hhmm || '').trim().match(/^(\d{1,2}):(\d{2})(?::\d{2})?$/); // API sends HH:MM:SS
                 if (!m) return String(hhmm || '');
                 let h = +m[1];
                 const min = m[2];
@@ -1565,7 +1546,6 @@
                     const stmId = s.stm_id != null ? String(s.stm_id) : '';
                     return `<button type="button" class="slot-button" data-time="${escapeHTML(start)}" data-stm-id="${escapeHTML(stmId)}" data-label="${escapeHTML(label)}" aria-label="${escapeHTML(display)}" aria-pressed="false">
                                 <span class="slot-time">${escapeHTML(label)}</span>
-                                <span class="slot-availability">Available</span>
                             </button>`;
                 }).join('') + (notice ? `<div class="hint" style="grid-column:1/-1">${notice}</div>` : '');
 
