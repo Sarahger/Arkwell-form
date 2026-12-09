@@ -9,7 +9,7 @@ Booking form for the Bio-AI Health Assessment, in the ARKWELL brand
 | --- | --- |
 | `index.html` | The live form. Drop-in replacement for the current booking page on the SuperShyft backend. |
 | `what-to-expect.html` | The full guide: fasting, what's tested, the in-app health assessment, the Bio-AI report, consults, rescheduling and who sees results. Linked from the form. |
-| `images/` | Screens used on `what-to-expect.html`: two from this booking form (`book-*.webp`) and one per health assessment section from the app (`assess-*.webp`) the app home screen with the report (`report-*.webp`) and the Consult Experts screen (`consult-experts.webp`). Keep this folder next to `what-to-expect.html`. |
+| `images/` | Screens used on `what-to-expect.html`: two from this booking form (`book-*.webp`) and one per health assessment section from the app (`assess-*.webp`) the app home screen with the report (`report-*.webp`). Keep this folder next to `what-to-expect.html`. |
 | `preview.html` | Self-contained interactive mockup of both pages (switch with `#book` / `#what-to-expect`). Time slots are simulated and nothing is submitted. Fonts are embedded, so it opens offline. |
 
 ## How `index.html` talks to the backend
@@ -59,6 +59,7 @@ The form and the guide both point people to support@supershyft.com for questions
 
 These are placeholders until the real details are in:
 
-- Every step on `what-to-expect.html` now uses real screens or simple timelines: the booking form (step 1), the 5 assessment sections (step 4), the SuperShyft app home screen shown as two screens, top and scrolled (step 5), and Consult Experts in SuperCare (step 6). If the app design changes, replace the matching file in `images/`.
-- Rescheduling is described as Profile → Appointments in the SuperShyft app.
+- Every step on `what-to-expect.html` now uses real screens or simple timelines: the booking form (step 1), the 5 assessment sections (step 4), and the SuperShyft app home screen shown as two screens, top and scrolled (step 5). Steps 2, 3 and 6 use simple timelines. If the app design changes, replace the matching file in `images/`.
+- Rescheduling and cancelling (sample collection and consults) is described as Profile → All Appointments in the SuperShyft app.
+- Consults: people don't choose an expert. When the report is ready, the app shows a pop-up to book doctor and nutritionist consults, and an expert is assigned to the chosen slot.
 - The consent wording and the "who sees your results" list should be checked by whoever owns privacy and legal.

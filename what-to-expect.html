@@ -82,11 +82,11 @@
             box-shadow: 0 18px 40px -28px rgba(107, 30, 46, .35);
         }
         .g-step:nth-child(even) { grid-template-columns: 260px minmax(0, 1fr); }
-        .g-step:nth-child(even) .g-phone-wrap { order: -1; }
         .g-num { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--sangria); color: var(--butter); font-family: var(--font-head); font-size: 20px; }
         .g-step h3 { margin: 14px 0 8px; font-family: var(--font-head); font-weight: 400; text-transform: uppercase; font-size: 28px; line-height: 1; color: var(--sangria); }
         .g-step p { margin: 0 0 10px; color: var(--ink-70); font-size: 16px; max-width: 520px; }
         .g-step p strong { color: var(--ink); }
+        .g-nowrap { white-space: nowrap; }
         .g-tip { display: flex; gap: 10px; align-items: flex-start; margin-top: 14px; padding: 12px 14px; border-radius: var(--radius); background: var(--lagoon-tint); color: var(--lagoon); font-size: 14px; max-width: 520px; }
         .g-tip svg { flex: none; margin-top: 2px; }
         .g-points { margin: 12px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
@@ -94,7 +94,6 @@
         .g-points li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 7px; height: 7px; border-radius: 50%; background: var(--sangria); }
 
         /* Phone frame for app screens */
-        .g-phone-wrap { display: flex; flex-direction: column; align-items: center; gap: 8px; }
         .g-phone {
             width: 220px; height: 400px; padding: 10px; border-radius: 34px; background: var(--ink);
             box-shadow: 0 24px 40px -20px rgba(42, 20, 24, .55);
@@ -181,7 +180,7 @@
         @media (max-width: 860px) {
             .g-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .g-step, .g-step:nth-child(even) { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-            .g-step:nth-child(even) .g-phone-wrap, .g-step:nth-child(even) .g-visual { order: 0; }
+            .g-step:nth-child(even) .g-visual { order: 0; }
             .g-step.g-pair { grid-template-columns: minmax(0, 1fr); }
             .g-pair .g-shot { width: 200px; }
             .g-two { grid-template-columns: minmax(0, 1fr); }
@@ -388,15 +387,21 @@
                     <div>
                         <span class="g-num">6</span>
                         <h3>Doctor and nutrition consult</h3>
-                        <p>Book a consult in the SuperShyft app under <strong>SuperCare → Consult Experts</strong>. Choose from <strong>doctors</strong>, <strong>Ayurveda experts</strong> and <strong>nutritionists</strong>.</p>
-                        <p>Each expert's card shows their rating, experience, when they're available and how long a consult takes. Tap <strong>View Profile</strong> to book.</p>
+                        <p>You don't need to pick an expert. Once your report is ready, the SuperShyft app shows a <strong>pop-up to book your doctor and nutritionist consults</strong>. Choose a day and time that suit you, and we'll <strong>assign an expert to your slot</strong>.</p>
                         <p>They go through your report with you, answer your questions and help you plan what to change. Your report and answers are already in front of them, so you don't need to explain everything again.</p>
+                        <div class="g-tip">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+                            <span>Need to move or cancel a consult? Go to <strong class="g-nowrap">Profile → All Appointments</strong> in the app.</span>
+                        </div>
                     </div>
-                    <div class="g-phone-wrap">
-                        <figure class="g-shot">
-                            <div class="g-phone"><img src="images/consult-experts.webp" alt="The Consult Experts screen in the SuperShyft app, with tabs for Doctors, Ayurveda, Nutritionists and Packages, and nutritionist cards showing rating, experience, availability, consult hours and a View Profile button" width="480" height="1018" loading="lazy"></div>
-                            <figcaption><b>Consult Experts</b>In SuperCare</figcaption>
-                        </figure>
+                    <div class="g-visual">
+                        <p class="g-visual-title">Booking your consult</p>
+                        <ol class="g-flow">
+                            <li><span class="g-flow-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span><div><b>Report ready</b><span>A pop-up appears in the app</span></div></li>
+                            <li><span class="g-flow-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><div><b>Pick a day</b><span>From the dates shown</span></div></li>
+                            <li><span class="g-flow-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b>Choose a time</b><span>Part of the day, then a slot</span></div></li>
+                            <li class="hl"><span class="g-flow-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6"/><path d="m16 11 2 2 4-4"/></svg></span><div><b>Expert assigned</b><span>Matched to your slot</span></div></li>
+                        </ol>
                     </div>
                 </li>
             </ol>
@@ -427,7 +432,7 @@
                 <div class="g-panel">
                     <h3>Plans changed?</h3>
                     <p>After you book, everything lives in the SuperShyft app: your booking, your Bio-AI report and your consults.</p>
-                    <p>If something comes up, reschedule in the app: go to <strong>Profile → Appointments</strong>, then pick a new day and time. We'll update your visit.</p>
+                    <p>If something comes up, go to <strong class="g-nowrap">Profile → All Appointments</strong> in the app. You can <strong>reschedule or cancel</strong> your sample collection and your consults from there.</p>
                 </div>
                 <div class="g-panel">
                     <h3>Who sees your results</h3>
