@@ -923,6 +923,9 @@
             .site-footer-ss img { width: 28px; height: 28px; }
             .site-footer-bottom { padding-top: 14px; font-size: 12px; }
             .site-footer-links { display: grid; grid-template-columns: repeat(2, max-content); justify-content: center; justify-items: center; gap: 8px 20px; }
+            /* Each brand's email sits under its website */
+            .site-footer-links a:nth-child(4) { order: 1; }
+            .site-footer-links a:nth-child(3) { order: 2; }
         }
 
 
@@ -1186,6 +1189,9 @@
             .g-footer-ss img { width: 28px; height: 28px; }
             .g-footer-bottom { padding-top: 14px; font-size: 12px; }
             .g-footer-links { display: grid; grid-template-columns: repeat(2, max-content); justify-content: center; justify-items: center; gap: 8px 20px; }
+            /* Each brand's email sits under its website */
+            .g-footer-links a:nth-child(4) { order: 1; }
+            .g-footer-links a:nth-child(3) { order: 2; }
         }
         /*GUIDE-CSS-END*/
 
