@@ -858,21 +858,23 @@
         .form-error[hidden] { display: none; }
 
         /* ---------- Footer ---------- */
-        .site-footer { margin-top: 56px; background: var(--ink); color: rgba(248, 241, 231, .72); }
-        .site-footer-inner { max-width: calc(var(--wrap) + 2 * var(--gutter)); margin: 0 auto; padding: 44px var(--gutter) 28px; }
-        .site-footer-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px 32px; flex-wrap: wrap; padding-bottom: 28px; border-bottom: 1px solid rgba(248, 241, 231, .12); }
-        .site-footer-mark { display: block; font-family: var(--font-head); font-size: 44px; line-height: .9; text-transform: uppercase; color: var(--butter); }
-        .site-footer-tag { display: block; margin-top: 8px; font-size: 14px; color: rgba(248, 241, 231, .7); }
+        .site-footer { margin-top: 56px; background: var(--linen); color: var(--ink-70); }
+        .site-footer-inner { max-width: calc(var(--wrap) + 2 * var(--gutter)); margin: 0 auto; padding: 0 var(--gutter) 32px; }
+        .site-footer-top { padding-top: 36px; border-top: 1px solid var(--line-strong); }
+        .site-footer-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px 32px; flex-wrap: wrap; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
+        .site-footer-mark { display: inline-block; font-family: var(--font-head); font-size: 44px; line-height: .9; text-transform: uppercase; color: var(--sangria) !important; text-decoration: none !important; }
+        .site-footer-mark:hover { opacity: .85; }
+        .site-footer-tag { display: block; margin-top: 8px; font-size: 14px; color: var(--ink-70); }
         .site-footer-powered { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
-        .site-footer-label { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: rgba(248, 241, 231, .5); }
-        .site-footer-ss { display: inline-flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 700; color: var(--linen); text-decoration: none; }
-        .site-footer-ss img { width: 40px; height: 40px; display: block; padding: 2px; border-radius: 50%; background: #fff; }
+        .site-footer-label { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-70); opacity: .8; }
+        .site-footer-ss { display: inline-flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 700; color: var(--ink) !important; text-decoration: none; }
+        .site-footer-ss img { width: 40px; height: 40px; display: block; padding: 2px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px var(--line); }
         .site-footer-bottom { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; padding-top: 20px; font-size: 14px; }
         .site-footer-links { display: flex; flex-wrap: wrap; gap: 8px 22px; }
-        .site-footer a { color: rgba(248, 241, 231, .82); text-decoration: none; }
-        .site-footer a:hover { color: var(--butter); text-decoration: underline; text-underline-offset: 3px; }
-        .site-footer a:focus-visible { outline: 2px solid var(--butter); outline-offset: 3px; border-radius: 4px; }
-        .site-footer-ss:hover { text-decoration: none !important; }
+        .site-footer a { color: var(--ink); text-decoration: none; }
+        .site-footer a:hover { color: var(--sangria); text-decoration: underline; text-underline-offset: 3px; }
+        .site-footer a:focus-visible { outline: 2px solid var(--sangria); outline-offset: 3px; border-radius: 4px; }
+        .site-footer-ss:hover { text-decoration: none !important; opacity: .85; }
 
         /* ---------- Responsive ---------- */
         /* Tablet & mobile: calendar and slots each take the full width */
@@ -908,8 +910,8 @@
             .slot-button { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 12px; padding: 13px 14px; }
             .slot-availability { white-space: nowrap; }
             .site-footer { margin-top: 40px; }
-            .site-footer-inner { padding-top: 36px; }
-            .site-footer-inner { padding: 28px var(--gutter) 22px; }
+            .site-footer-inner { padding: 0 var(--gutter) 24px; }
+            .site-footer-top { padding-top: 26px; }
             .site-footer-top { flex-wrap: nowrap; gap: 16px; padding-bottom: 18px; }
             .site-footer-mark { font-size: 30px; }
             .site-footer-tag { margin-top: 6px; font-size: 11.5px; }
@@ -1230,7 +1232,7 @@
         <div class="site-footer-inner">
             <div class="site-footer-top">
                 <div>
-                    <span class="site-footer-mark">ARKWELL</span>
+                    <a class="site-footer-mark" href="https://thearkwell.com" target="_blank" rel="noopener" aria-label="ARKWELL website">ARKWELL</a>
                     <span class="site-footer-tag">A fitness and wellness ecosystem.</span>
                 </div>
                 <div class="site-footer-powered">

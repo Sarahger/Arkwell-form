@@ -177,21 +177,23 @@
         .g-cta .g-help a:hover { background: none; color: #F7E7A6; }
 
         /* ---------- Footer ---------- */
-        .g-footer { margin-top: 56px; background: var(--ink); color: rgba(248, 241, 231, .72); }
-        .g-footer-inner { max-width: calc(var(--wrap) + 2 * var(--gutter)); margin: 0 auto; padding: 44px var(--gutter) 28px; }
-        .g-footer-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px 32px; flex-wrap: wrap; padding-bottom: 28px; border-bottom: 1px solid rgba(248, 241, 231, .12); }
-        .g-footer-mark { display: block; font-family: var(--font-head); font-size: 44px; line-height: .9; text-transform: uppercase; color: var(--butter); }
-        .g-footer-tag { display: block; margin-top: 8px; font-size: 14px; color: rgba(248, 241, 231, .7); }
+        .g-footer { margin-top: 56px; background: var(--linen); color: var(--ink-70); }
+        .g-footer-inner { max-width: calc(var(--wrap) + 2 * var(--gutter)); margin: 0 auto; padding: 0 var(--gutter) 32px; }
+        .g-footer-top { padding-top: 36px; border-top: 1px solid var(--line-strong); }
+        .g-footer-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px 32px; flex-wrap: wrap; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
+        .g-footer-mark { display: inline-block; font-family: var(--font-head); font-size: 44px; line-height: .9; text-transform: uppercase; color: var(--sangria) !important; text-decoration: none !important; }
+        .g-footer-mark:hover { opacity: .85; }
+        .g-footer-tag { display: block; margin-top: 8px; font-size: 14px; color: var(--ink-70); }
         .g-footer-powered { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
-        .g-footer-label { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: rgba(248, 241, 231, .5); }
-        .g-footer-ss { display: inline-flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 700; color: var(--linen); text-decoration: none; }
-        .g-footer-ss img { width: 40px; height: 40px; display: block; padding: 2px; border-radius: 50%; background: #fff; }
+        .g-footer-label { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-70); opacity: .8; }
+        .g-footer-ss { display: inline-flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 700; color: var(--ink) !important; text-decoration: none; }
+        .g-footer-ss img { width: 40px; height: 40px; display: block; padding: 2px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px var(--line); }
         .g-footer-bottom { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; padding-top: 20px; font-size: 14px; }
         .g-footer-links { display: flex; flex-wrap: wrap; gap: 8px 22px; }
-        .g-footer a { color: rgba(248, 241, 231, .82); text-decoration: none; }
-        .g-footer a:hover { color: var(--butter); text-decoration: underline; text-underline-offset: 3px; }
-        .g-footer a:focus-visible { outline: 2px solid var(--butter); outline-offset: 3px; border-radius: 4px; }
-        .g-footer-ss:hover { text-decoration: none !important; }
+        .g-footer a { color: var(--ink); text-decoration: none; }
+        .g-footer a:hover { color: var(--sangria); text-decoration: underline; text-underline-offset: 3px; }
+        .g-footer a:focus-visible { outline: 2px solid var(--sangria); outline-offset: 3px; border-radius: 4px; }
+        .g-footer-ss:hover { text-decoration: none !important; opacity: .85; }
 
         .g-back:focus-visible, .g-cta a:focus-visible { outline: 3px solid var(--butter); outline-offset: 3px; }
 
@@ -229,8 +231,8 @@
             .g-cta { padding: 32px 20px; }
             .g-cta a { width: 100%; }
             .g-footer { margin-top: 40px; }
-            .g-footer-inner { padding-top: 36px; }
-            .g-footer-inner { padding: 28px var(--gutter) 22px; }
+            .g-footer-inner { padding: 0 var(--gutter) 24px; }
+            .g-footer-top { padding-top: 26px; }
             .g-footer-top { flex-wrap: nowrap; gap: 16px; padding-bottom: 18px; }
             .g-footer-mark { font-size: 30px; }
             .g-footer-tag { margin-top: 6px; font-size: 11.5px; }
@@ -492,7 +494,7 @@
         <div class="g-footer-inner">
             <div class="g-footer-top">
                 <div>
-                    <span class="g-footer-mark">ARKWELL</span>
+                    <a class="g-footer-mark" href="https://thearkwell.com" target="_blank" rel="noopener" aria-label="ARKWELL website">ARKWELL</a>
                     <span class="g-footer-tag">A fitness and wellness ecosystem.</span>
                 </div>
                 <div class="g-footer-powered">
