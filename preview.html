@@ -526,7 +526,7 @@
 
         .time-slots-container {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(176px, 1fr));
             align-content: start;
             gap: 10px;
             flex: 1;
@@ -799,7 +799,10 @@
             .grid > :not(.half) { grid-column: 1 / -1; }
             .day { height: 42px; }
             .section-head h3 { font-size: 24px; }
-            .time-slots-container { grid-template-columns: 1fr 1fr; }
+            /* Phones: one slot per row, time on the left, spots on the right */
+            .time-slots-container { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+            .slot-button { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 12px; padding: 13px 14px; }
+            .slot-availability { white-space: nowrap; }
             .footer-inner { flex-direction: column; text-align: center; }
         }
 
@@ -1226,14 +1229,14 @@
                 validateAll();
             }
 
-            // "06:00 AM - 07:00 AM" -> "6–7 AM", "11:00 AM - 12:00 PM" -> "11 AM–12 PM", "06:30 AM - 07:30 AM" -> "6:30–7:30 AM"
+            // "08:00 AM - 09:00 AM" -> "8:00 – 9:00 AM", "11:00 AM - 12:00 PM" -> "11:00 AM – 12:00 PM"
             function shortSlot(text) {
                 const parts = String(text).split(/\s*-\s*/);
                 const parse = (t) => { const m = (t || '').trim().match(/^(\d{1,2}):(\d{2})\s*([AP]M)$/i); return m && { h: +m[1], m: m[2], ap: m[3].toUpperCase() }; };
                 const a = parse(parts[0]), b = parse(parts[1]);
                 if (parts.length !== 2 || !a || !b) return String(text);
-                const t = (x) => (x.m === '00' ? String(x.h) : `${x.h}:${x.m}`);
-                return a.ap === b.ap ? `${t(a)}\u2013${t(b)} ${b.ap}` : `${t(a)} ${a.ap}\u2013${t(b)} ${b.ap}`;
+                const t = (x) => `${x.h}:${x.m}`;
+                return a.ap === b.ap ? `${t(a)} \u2013 ${t(b)} ${b.ap}` : `${t(a)} ${a.ap} \u2013 ${t(b)} ${b.ap}`;
             }
 
             function renderSlots(slots, notice) {
