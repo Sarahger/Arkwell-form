@@ -552,7 +552,24 @@
 
         .slot-button:focus-visible { outline: none; box-shadow: 0 0 0 4px rgba(107, 30, 46, .18); border-color: var(--sangria); }
 
-        .slot-time { font-size: 14px; font-weight: 700; color: var(--ink); line-height: 1.3; }
+        .slot-time { font-size: 15px; font-weight: 700; color: var(--ink); line-height: 1.3; white-space: nowrap; }
+
+        .slot-note {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            margin-top: 14px;
+            padding: 12px 14px;
+            border-radius: var(--radius);
+            background: var(--lagoon-tint);
+            color: var(--lagoon);
+            font-size: 13px;
+            line-height: 1.45;
+        }
+
+        .slot-note svg { flex: none; margin-top: 1px; }
+
+        .slot-note strong { font-weight: 700; }
 
         .nw { white-space: nowrap; }
 
@@ -1014,6 +1031,10 @@
                                     Pick a date to see the open time slots.
                                 </div>
                             </div>
+                            <p class="slot-note">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+                                <span>Our phlebotomist (sample collector) can arrive <strong>any time within your slot</strong>, not always right at the start.</span>
+                            </p>
                             <div class="error-message" id="time_slot_error" aria-live="polite"></div>
                         </div>
                         <input type="hidden" id="selected_time_slot" name="time_slot" required>
@@ -1205,13 +1226,24 @@
                 validateAll();
             }
 
+            // "06:00 AM - 07:00 AM" -> "6–7 AM", "11:00 AM - 12:00 PM" -> "11 AM–12 PM", "06:30 AM - 07:30 AM" -> "6:30–7:30 AM"
+            function shortSlot(text) {
+                const parts = String(text).split(/\s*-\s*/);
+                const parse = (t) => { const m = (t || '').trim().match(/^(\d{1,2}):(\d{2})\s*([AP]M)$/i); return m && { h: +m[1], m: m[2], ap: m[3].toUpperCase() }; };
+                const a = parse(parts[0]), b = parse(parts[1]);
+                if (parts.length !== 2 || !a || !b) return String(text);
+                const t = (x) => (x.m === '00' ? String(x.h) : `${x.h}:${x.m}`);
+                return a.ap === b.ap ? `${t(a)}\u2013${t(b)} ${b.ap}` : `${t(a)} ${a.ap}\u2013${t(b)} ${b.ap}`;
+            }
+
             function renderSlots(slots, notice) {
                 slotsBox.innerHTML = slots.map((s) => {
                     const spots = Number(s.available_spots) || 0;
                     const status = s.available ? `${spots} ${spots === 1 ? 'spot' : 'spots'} left` : 'Fully booked';
                     const cls = ['slot-button', s.available ? '' : 'disabled', s.available && spots <= 1 ? 'low' : ''].join(' ').trim();
-                    return `<button type="button" class="${cls}" data-time="${escapeHTML(s.time)}" data-label="${escapeHTML(s.display_time)}" aria-pressed="false" ${s.available ? '' : 'disabled'}>
-                                <span class="slot-time">${String(s.display_time).split(' - ').map((t) => `<span class="nw">${escapeHTML(t)}</span>`).join(' \u2013 ')}</span>
+                    const label = shortSlot(s.display_time);
+                    return `<button type="button" class="${cls}" data-time="${escapeHTML(s.time)}" data-label="${escapeHTML(label)}" aria-label="${escapeHTML(s.display_time)}, ${status}" aria-pressed="false" ${s.available ? '' : 'disabled'}>
+                                <span class="slot-time">${escapeHTML(label)}</span>
                                 <span class="slot-availability">${status}</span>
                             </button>`;
                 }).join('') + (notice ? `<div class="hint" style="grid-column:1/-1">${notice}</div>` : '');
