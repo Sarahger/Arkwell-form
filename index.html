@@ -730,8 +730,6 @@
             background: currentColor;
         }
 
-        .slot-button.low .slot-availability { color: var(--sangria); }
-
         .slot-button.selected {
             border-color: var(--sangria);
             background: var(--sangria);
@@ -905,7 +903,7 @@
             .grid > :not(.half) { grid-column: 1 / -1; }
             .day { height: 42px; }
             .section-head h3 { font-size: 24px; }
-            /* Phones: one slot per row, time on the left, spots on the right */
+            /* Phones: one slot per row, time on the left, availability on the right */
             .time-slots-container { grid-template-columns: minmax(0, 1fr); gap: 8px; }
             .slot-button { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 12px; padding: 13px 14px; }
             .slot-availability { white-space: nowrap; }

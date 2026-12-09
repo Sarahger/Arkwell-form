@@ -17,7 +17,7 @@ Booking form for the Bio-AI Health Assessment, in the ARKWELL brand
 Unchanged endpoints:
 
 - `GET /api/config/minimum_days_ahead` → `{ "minimum_days_ahead": 2 }`
-- `GET /api/time_slots?date=YYYY-MM-DD` → `{ "success": true, "time_slots": [{ "time", "display_time", "available", "available_spots" }] }`
+- `GET /api/time_slots?date=YYYY-MM-DD` → `{ "success": true, "time_slots": [{ "time", "display_time", "available" }] }` (no seat counts: slots only show as "Available")
 - `POST /submit_booking` (form-encoded)
 
 Fields posted:
