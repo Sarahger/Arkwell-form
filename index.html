@@ -1011,7 +1011,7 @@
     </header>
 
     <main>
-        <form id="bookingForm" method="POST" action="/submit_booking" class="card" novalidate>
+        <form id="bookingForm" class="card" novalidate>
 
             <!-- Flash Messages -->
             <div class="flash alert alert-info" role="status" hidden>
@@ -1093,13 +1093,34 @@
                     </div>
 
                     <div class="field half">
+                        <label for="state">State<span class="req" aria-hidden="true">*</span></label>
+                        <input class="input" type="text" id="state" name="state" required autocomplete="address-level1" placeholder="e.g. Rajasthan">
+                        <div class="error-message" id="state_error" aria-live="polite"></div>
+                    </div>
+
+                    <div class="field half">
                         <label for="pin_code">Pincode<span class="req" aria-hidden="true">*</span></label>
                         <input class="input" type="text" id="pin_code" name="pin_code" required autocomplete="postal-code" inputmode="numeric" placeholder="6 digits" pattern="[0-9]{6}" maxlength="6">
                         <div class="error-message" id="pin_code_error" aria-live="polite"></div>
                     </div>
 
+                    <div class="field half">
+                        <label for="country">Country<span class="req" aria-hidden="true">*</span></label>
+                        <input class="input" type="text" id="country" name="country" required autocomplete="country-name" value="India">
+                        <div class="error-message" id="country_error" aria-live="polite"></div>
+                    </div>
+
                     <!-- Full address combined for the server, filled in on submit -->
                     <input type="hidden" id="address" name="address">
+
+                    <!-- Auto-booking API state (filled after engagement + serviceability) -->
+                    <input type="hidden" id="engagement_code" name="engagement_code">
+                    <input type="hidden" id="diagnostic_package_id" name="diagnostic_package_id">
+                    <input type="hidden" id="provider" name="provider" value="healthians">
+                    <input type="hidden" id="zone_id" name="zone_id">
+                    <input type="hidden" id="latitude" name="latitude">
+                    <input type="hidden" id="longitude" name="longitude">
+                    <input type="hidden" id="blood_collection_time_slot_id" name="blood_collection_time_slot_id">
                 </div>
             </section>
 
@@ -1262,11 +1283,65 @@
             let submitAttempted = false;
             let selectedSlotLabel = '';
             let slotRequest = 0;
+            let engagementReady = false;
+
+            const API_BASE = 'https://api.supershyft.com';
+            const PROVIDER = 'healthians';
+            const DEFAULT_ENGAGEMENT_CODE = 'FZYOJ4G3';
 
             const ICON_CLOCK = '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
 
             const fmtISO = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
             const escapeHTML = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+            function showFlash(message, isError) {
+                const flash = document.querySelector('.flash');
+                const flashText = $('flashMessage');
+                flashText.textContent = message;
+                flash.hidden = false;
+                flash.classList.toggle('alert-info', !isError);
+                flash.classList.toggle('alert-error', !!isError);
+                if (isError) flash.style.background = '#FBECEA';
+                else flash.style.background = '';
+            }
+
+            async function apiJSON(path, options) {
+                const res = await fetch(`${API_BASE}${path}`, {
+                    headers: { 'Accept': 'application/json', 'Content-Type': 'application/json', ...(options && options.headers) },
+                    ...options
+                });
+                let body = null;
+                try { body = await res.json(); } catch (err) { body = null; }
+                if (!res.ok) {
+                    const err = new Error((body && (body.message || body.error || body.detail)) || `Request failed (${res.status})`);
+                    err.status = res.status;
+                    err.body = body;
+                    throw err;
+                }
+                return body;
+            }
+
+            function normalizeProvider(value) {
+                const raw = String(value || '').trim().toLowerCase().replace(/\s+/g, '_');
+                if (raw === 'healthians') return 'healthians';
+                if (raw === 'orange_health' || raw === 'orangehealth' || raw === 'orange') return 'orange_health';
+                if (raw === 'redcliffe') return 'redcliffe';
+                return raw;
+            }
+
+            function getAddressPayload() {
+                const addressLine1 = $('address_line1').value.trim();
+                const addressLine2 = $('address_line2').value.trim();
+                const city = $('city').value.trim();
+                const pincode = $('pin_code').value.trim();
+                const address_line = [addressLine1, addressLine2].filter(Boolean).join(', ');
+                return { address_line, addressLine1, addressLine2, city, pincode };
+            }
+
+            function addressReadyForServiceability() {
+                const { addressLine1, city, pincode } = getAddressPayload();
+                return !!(addressLine1 && city && /^[0-9]{6}$/.test(pincode));
+            }
 
             /* ---------------- Calendar ---------------- */
             const cal = {
@@ -1352,54 +1427,165 @@
             $('prevMonth').addEventListener('click', () => { cal.view.setMonth(cal.view.getMonth() - 1, 1); cal.render(); });
             $('nextMonth').addEventListener('click', () => { cal.view.setMonth(cal.view.getMonth() + 1, 1); cal.render(); });
 
-            /* ---------------- Time slots ---------------- */
+            /* ---------------- Time slots (serviceability → available-slots) ---------------- */
             function slotsMessage(text, isError, withRetry) {
                 slotsBox.innerHTML = `<div class="slots-empty${isError ? ' is-error' : ''}">${ICON_CLOCK}<span>${text}</span>${withRetry ? '<button type="button" class="retry">Try again</button>' : ''}</div>`;
                 if (withRetry) slotsBox.querySelector('.retry').addEventListener('click', () => loadTimeSlots(dateInput.value));
             }
 
-            async function loadTimeSlots(date) {
-                const reqId = ++slotRequest;
+            function clearSlotSelection() {
                 slotInput.value = '';
                 selectedSlotLabel = '';
-                slotsBox.innerHTML = '<div class="skeleton"></div>'.repeat(6);
-
-                try {
-                    const res = await fetch(`/api/time_slots?date=${encodeURIComponent(date)}`);
-                    const data = await res.json();
-                    if (reqId !== slotRequest) return; // a newer date was picked meanwhile
-
-                    if (!data.success) return slotsMessage('We couldn’t load time slots.', true, true);
-                    const slots = data.time_slots || [];
-                    if (!slots.length) return slotsMessage('No time slots on this day. Please try another date.');
-                    if (!slots.some((s) => s.available)) return renderSlots(slots, 'All slots on this day are booked. Please try another date.');
-                    renderSlots(slots);
-                } catch (err) {
-                    if (reqId !== slotRequest) return;
-                    slotsMessage('We couldn’t load time slots.', true, true);
-                }
-                validateAll();
+                $('blood_collection_time_slot_id').value = '';
             }
 
-            // "08:00 AM - 09:00 AM" -> "8:00 – 9:00 AM", "11:00 AM - 12:00 PM" -> "11:00 AM – 12:00 PM"
-            function shortSlot(text) {
-                const parts = String(text).split(/\s*-\s*/);
+            function to12h(hhmm) {
+                const m = String(hhmm || '').trim().match(/^(\d{1,2}):(\d{2})$/);
+                if (!m) return String(hhmm || '');
+                let h = +m[1];
+                const min = m[2];
+                const ap = h >= 12 ? 'PM' : 'AM';
+                h = h % 12 || 12;
+                return `${h}:${min} ${ap}`;
+            }
+
+            // "08:00 AM - 09:00 AM" / 24h "09:00"+"10:00" -> "9:00 – 10:00 AM"
+            function shortSlot(start, end) {
+                if (end) {
+                    const display = `${to12h(start)} - ${to12h(end)}`;
+                    const parts = display.split(/\s*-\s*/);
+                    const parse = (t) => { const m = (t || '').trim().match(/^(\d{1,2}):(\d{2})\s*([AP]M)$/i); return m && { h: +m[1], m: m[2], ap: m[3].toUpperCase() }; };
+                    const a = parse(parts[0]), b = parse(parts[1]);
+                    if (parts.length === 2 && a && b) {
+                        const t = (x) => `${x.h}:${x.m}`;
+                        return a.ap === b.ap ? `${t(a)} \u2013 ${t(b)} ${b.ap}` : `${t(a)} ${a.ap} \u2013 ${t(b)} ${b.ap}`;
+                    }
+                    return display;
+                }
+                const parts = String(start).split(/\s*-\s*/);
                 const parse = (t) => { const m = (t || '').trim().match(/^(\d{1,2}):(\d{2})\s*([AP]M)$/i); return m && { h: +m[1], m: m[2], ap: m[3].toUpperCase() }; };
                 const a = parse(parts[0]), b = parse(parts[1]);
-                if (parts.length !== 2 || !a || !b) return String(text);
+                if (parts.length !== 2 || !a || !b) return String(start);
                 const t = (x) => `${x.h}:${x.m}`;
                 return a.ap === b.ap ? `${t(a)} \u2013 ${t(b)} ${b.ap}` : `${t(a)} ${a.ap} \u2013 ${t(b)} ${b.ap}`;
             }
 
+            async function checkServiceability() {
+                const { address_line, city, pincode } = getAddressPayload();
+                const packageId = Number($('diagnostic_package_id').value);
+                const body = {
+                    provider: PROVIDER,
+                    address_line,
+                    city,
+                    pincode,
+                    landmark: $('address_line2').value.trim() || undefined,
+                    diagnostic_package_id: packageId || undefined
+                };
+
+                const res = await apiJSON('/diagnostics/public/serviceability', {
+                    method: 'POST',
+                    body: JSON.stringify(body)
+                });
+
+                const providers = (res && res.data && res.data.providers) || [];
+                const match = providers.find((p) => normalizeProvider(p.provider) === PROVIDER) || providers[0];
+                if (!match || !match.serviceable) {
+                    const err = new Error('not_serviceable');
+                    err.code = 'NOT_SERVICEABLE';
+                    err.message = (match && match.message) || 'The area is not serviceable.';
+                    throw err;
+                }
+
+                $('zone_id').value = match.zone_id != null ? String(match.zone_id) : '';
+                if (match.latitude != null) $('latitude').value = String(match.latitude);
+                if (match.longitude != null) $('longitude').value = String(match.longitude);
+                $('provider').value = PROVIDER;
+                return match;
+            }
+
+            async function fetchAvailableSlots(date) {
+                const packageId = Number($('diagnostic_package_id').value);
+                const lat = Number($('latitude').value);
+                const lng = Number($('longitude').value);
+                const zoneId = $('zone_id').value.trim();
+                const gender = (new FormData(form).get('gender') || '').toString();
+
+                const body = {
+                    provider: PROVIDER,
+                    slot_date: date,
+                    latitude: lat,
+                    longitude: lng,
+                    pincode: $('pin_code').value.trim(),
+                    has_female_patient: gender === 'F',
+                    diagnostic_package_id: packageId || undefined,
+                    zone_id: zoneId || undefined
+                };
+
+                const res = await apiJSON('/diagnostics/public/available-slots', {
+                    method: 'POST',
+                    body: JSON.stringify(body)
+                });
+
+                return (res && res.data && res.data.slots) || [];
+            }
+
+            async function loadTimeSlots(date) {
+                const reqId = ++slotRequest;
+                clearSlotSelection();
+
+                if (!engagementReady) {
+                    slotsMessage('Booking link is still loading. Please wait a moment, then try again.', true, true);
+                    validateAll();
+                    return;
+                }
+
+                if (!addressReadyForServiceability()) {
+                    slotsMessage('Please fill in your address, city and 6-digit pincode first, then pick a date again.', true, false);
+                    validateAll();
+                    return;
+                }
+
+                slotsBox.innerHTML = '<div class="skeleton"></div>'.repeat(6);
+
+                try {
+                    await checkServiceability();
+                    if (reqId !== slotRequest) return;
+
+                    const slots = await fetchAvailableSlots(date);
+                    if (reqId !== slotRequest) return;
+
+                    if (!slots.length) slotsMessage('No time slots on this day. Please try another date.');
+                    else renderSlots(slots);
+                } catch (err) {
+                    if (reqId !== slotRequest) return;
+                    const code = String((err && err.body && (err.body.code || err.body.error)) || err.message || '');
+                    const msg = code.toLowerCase();
+
+                    if (err && err.code === 'NOT_SERVICEABLE') {
+                        slotsMessage('The area is not serviceable.', true, false);
+                    } else if (code.includes('SLOTS_UNAVAILABLE') || msg.includes('slots_unavailable')) {
+                        slotsMessage('No time slots on this day. Please try another date.');
+                    } else if (err && err.status === 422 && (msg.includes('geocod') || msg.includes('lat') || msg.includes('lng') || msg.includes('address'))) {
+                        slotsMessage('We couldn’t locate that address. Please check it and try again.', true, true);
+                    } else if (err && err.status === 502) {
+                        slotsMessage('Slot provider is temporarily unavailable. Please try again in a moment.', true, true);
+                    } else {
+                        slotsMessage('We couldn’t load time slots.', true, true);
+                    }
+                }
+                validateAll();
+            }
+
             function renderSlots(slots, notice) {
                 slotsBox.innerHTML = slots.map((s) => {
-                    const spots = Number(s.available_spots) || 0;
-                    const status = s.available ? `${spots} ${spots === 1 ? 'spot' : 'spots'} left` : 'Fully booked';
-                    const cls = ['slot-button', s.available ? '' : 'disabled', s.available && spots <= 1 ? 'low' : ''].join(' ').trim();
-                    const label = shortSlot(s.display_time);
-                    return `<button type="button" class="${cls}" data-time="${escapeHTML(s.time)}" data-label="${escapeHTML(label)}" aria-label="${escapeHTML(s.display_time)}, ${status}" aria-pressed="false" ${s.available ? '' : 'disabled'}>
+                    const start = s.slot_time || s.time || '';
+                    const end = s.end_time || '';
+                    const display = end ? `${to12h(start)} - ${to12h(end)}` : (s.display_time || start);
+                    const label = shortSlot(start, end);
+                    const stmId = s.stm_id != null ? String(s.stm_id) : '';
+                    return `<button type="button" class="slot-button" data-time="${escapeHTML(start)}" data-stm-id="${escapeHTML(stmId)}" data-label="${escapeHTML(label)}" aria-label="${escapeHTML(display)}" aria-pressed="false">
                                 <span class="slot-time">${escapeHTML(label)}</span>
-                                <span class="slot-availability">${status}</span>
+                                <span class="slot-availability">Available</span>
                             </button>`;
                 }).join('') + (notice ? `<div class="hint" style="grid-column:1/-1">${notice}</div>` : '');
 
@@ -1409,6 +1595,7 @@
                         btn.classList.add('selected');
                         btn.setAttribute('aria-pressed', 'true');
                         slotInput.value = btn.dataset.time;
+                        $('blood_collection_time_slot_id').value = btn.dataset.stmId || '';
                         selectedSlotLabel = btn.dataset.label;
                         touched.add('time_slot');
                         validateAll();
@@ -1419,7 +1606,8 @@
             /* ---------------- Validation (same rules as before) ---------------- */
             const LABELS = {
                 first_name: 'first name', last_name: 'last name', phone: 'phone number', email: 'email address',
-                age: 'age', gender: 'gender', address_line1: 'house / flat no. and street', address_line2: 'area or landmark', city: 'city', pin_code: 'pincode'
+                age: 'age', gender: 'gender', address_line1: 'house / flat no. and street', address_line2: 'area or landmark',
+                city: 'city', state: 'state', pin_code: 'pincode', country: 'country'
             };
 
             const FORMAT_MSG = {
@@ -1431,6 +1619,8 @@
                 gender: 'Please choose an option.',
                 address_line1: 'Please add your house / flat no. and street.',
                 city: 'Please use letters only.',
+                state: 'Please use letters only.',
+                country: 'Please use letters only.',
                 pin_code: 'Pincode should be 6 digits.'
             };
 
@@ -1446,7 +1636,9 @@
                     case 'email': return /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(v);
                     case 'age': return /^\d+$/.test(v) && parseInt(v, 10) > 0;
                     case 'gender': return v === 'M' || v === 'F';
-                    case 'city': return /^[a-zA-Z\s.'-]+$/.test(v);
+                    case 'city':
+                    case 'state':
+                    case 'country': return /^[a-zA-Z\s.'-]+$/.test(v);
                     case 'pin_code': return /^[0-9]{6}$/.test(v);
                     default: return v.length > 0;
                 }
@@ -1467,7 +1659,7 @@
                 return isValidFormat(field, value) ? '' : FORMAT_MSG[field];
             }
 
-            const REQUIRED = ['first_name', 'last_name', 'phone', 'email', 'age', 'gender', 'address_line1', 'address_line2', 'city', 'pin_code', 'appointment_date', 'time_slot', 'consent'];
+            const REQUIRED = ['first_name', 'last_name', 'phone', 'email', 'age', 'gender', 'address_line1', 'address_line2', 'city', 'state', 'pin_code', 'country', 'appointment_date', 'time_slot', 'consent'];
 
             function validateAll() {
                 const data = new FormData(form);
@@ -1520,13 +1712,114 @@
             // Keep pincode / age digits only
             $('pin_code').addEventListener('input', (e) => { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 6); });
 
+            // If address/gender changes after a date was picked, clear stale lat/lng/zone and reload slots
+            let addressReloadTimer = null;
+            const reloadSlotsIfDated = () => {
+                if (!dateInput.value) return;
+                clearTimeout(addressReloadTimer);
+                addressReloadTimer = setTimeout(() => loadTimeSlots(dateInput.value), 300);
+            };
+            ['address_line1', 'address_line2', 'city', 'pin_code'].forEach((id) => {
+                $(id).addEventListener('change', () => {
+                    $('zone_id').value = '';
+                    $('latitude').value = '';
+                    $('longitude').value = '';
+                    reloadSlotsIfDated();
+                });
+            });
+            form.querySelectorAll('input[name=gender]').forEach((el) => {
+                el.addEventListener('change', reloadSlotsIfDated);
+            });
 
-            form.addEventListener('submit', (e) => {
+            function normalizePhone(value) {
+                const p = String(value || '').replace(/\s/g, '');
+                if (/^[1-9]\d{9}$/.test(p)) return p;
+                const m = p.match(/^\+\d{1,3}-(\d+)$/);
+                return m ? m[1] : p.replace(/\D/g, '');
+            }
+
+            function mapGender(value) {
+                if (value === 'F') return 'female';
+                if (value === 'M') return 'male';
+                return String(value || '').toLowerCase();
+            }
+
+            const submitBtnHTML = submitBtn.innerHTML;
+
+            function resetSubmitButton() {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = submitBtnHTML;
+            }
+
+            function showBookingSuccess() {
+                const day = cal.selected
+                    ? cal.selected.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })
+                    : dateInput.value;
+                const slot = selectedSlotLabel || slotInput.value;
+                form.innerHTML = `
+                    <div class="section" style="border-bottom:0">
+                        <div class="section-head">
+                            <span class="step" aria-hidden="true">✓</span>
+                            <div>
+                                <h3>You’re booked</h3>
+                                <p>Your Bio-AI Health Check sample collection is confirmed.</p>
+                            </div>
+                        </div>
+                        <div class="grid">
+                            <div class="field full">
+                                <p style="margin:0;font-size:16px;color:var(--ink-70);line-height:1.55">
+                                    We’ll come to your address on <strong style="color:var(--ink)">${escapeHTML(day)}</strong>
+                                    ${slot ? ` · <strong style="color:var(--ink)">${escapeHTML(slot)}</strong>` : ''}.
+                                </p>
+                            </div>
+                        </div>
+                    </div>`;
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            async function submitOnboard() {
+                const code = $('engagement_code').value.trim();
+                if (!code) throw new Error('Missing engagement code.');
+
+                const gender = (new FormData(form).get('gender') || '').toString();
+                const address = ['address_line1', 'address_line2']
+                    .map((id) => $(id).value.trim()).filter(Boolean).join(', ');
+                $('address').value = [address, $('city').value.trim()].filter(Boolean).join(', ');
+
+                const body = {
+                    phone: normalizePhone($('phone').value),
+                    age: parseInt($('age').value, 10),
+                    first_name: $('first_name').value.trim(),
+                    last_name: $('last_name').value.trim(),
+                    email: $('email').value.trim(),
+                    gender: mapGender(gender),
+                    address,
+                    pincode: $('pin_code').value.trim(),
+                    city: $('city').value.trim(),
+                    state: $('state').value.trim(),
+                    country: $('country').value.trim() || 'India',
+                    blood_collection_date: dateInput.value,
+                    blood_collection_time_slot: slotInput.value,
+                    blood_collection_time_slot_id: $('blood_collection_time_slot_id').value.trim()
+                };
+
+                const res = await apiJSON(`/users/code/${encodeURIComponent(code)}/onboard`, {
+                    method: 'POST',
+                    body: JSON.stringify(body)
+                });
+
+                return (res && res.data) || res;
+            }
+
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
                 submitAttempted = true;
+                formError.hidden = true;
+                formError.textContent = 'A few details need a look. We’ve marked them above.';
+
                 const firstInvalid = validateAll();
 
                 if (firstInvalid) {
-                    e.preventDefault();
                     formError.hidden = false;
                     const target = firstInvalid === 'appointment_date' ? $('datePickerPanel')
                         : firstInvalid === 'time_slot' ? slotsBox
@@ -1537,28 +1830,95 @@
                     return;
                 }
 
-                // Combine the address parts into the single "address" field the server expects
-                $('address').value = ['address_line1', 'address_line2', 'city']
-                    .map((id) => $(id).value.trim()).filter(Boolean).join(', ');
+                if (!$('blood_collection_time_slot_id').value) {
+                    formError.hidden = false;
+                    formError.textContent = 'Please pick a time slot again.';
+                    slotsBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    return;
+                }
+
+                if (!engagementReady || !$('engagement_code').value.trim()) {
+                    formError.hidden = false;
+                    formError.textContent = 'Booking link is invalid or still loading. Please refresh and try again.';
+                    return;
+                }
 
                 submitBtn.disabled = true;
                 submitBtn.innerHTML = '<span class="spinner" aria-hidden="true"></span><span>Booking your slot…</span>';
+
+                try {
+                    await submitOnboard();
+                    showBookingSuccess();
+                } catch (err) {
+                    resetSubmitButton();
+                    formError.hidden = false;
+                    if (err && err.status === 409) {
+                        formError.textContent = 'You’re already enrolled on this booking. If you need to change details, contact support.';
+                    } else {
+                        formError.textContent = err.message || 'We couldn’t complete your booking. Please try again.';
+                    }
+                    formError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
             });
 
             // Restore button if the user comes back via browser history
-            const submitBtnHTML = submitBtn.innerHTML;
             window.addEventListener('pageshow', (e) => {
-                if (e.persisted) {
-                    submitBtn.disabled = false;
-                    submitBtn.innerHTML = submitBtnHTML;
-                }
+                if (e.persisted) resetSubmitButton();
             });
 
             // Show flash message if the server filled one in
             const flashText = $('flashMessage');
             if (flashText.textContent.trim()) flashText.closest('.flash').hidden = false;
 
-            /* ---------------- Init ---------------- */
+            /* ---------------- Init: engagement → package ---------------- */
+            async function loadEngagementContext() {
+                const params = new URLSearchParams(window.location.search);
+                const code = (params.get('engagement_code') || params.get('code') || DEFAULT_ENGAGEMENT_CODE).trim();
+
+                if (!code) {
+                    showFlash('Missing engagement code. Open this form from your booking link.', true);
+                    submitBtn.disabled = true;
+                    return false;
+                }
+
+                $('engagement_code').value = code;
+
+                const engagementRes = await apiJSON(`/engagements/code/${encodeURIComponent(code)}`);
+                const engagement = engagementRes && engagementRes.data;
+                if (!engagement) throw new Error('Engagement not found.');
+
+                if (engagement.payment_type !== 'paid_by_group' || engagement.auto_booking !== true) {
+                    showFlash('This engagement is not set up for auto booking.', true);
+                    submitBtn.disabled = true;
+                    return false;
+                }
+
+                const packageId = engagement.diagnostic_package_id;
+                if (packageId == null) {
+                    showFlash('No diagnostic package is linked to this engagement.', true);
+                    submitBtn.disabled = true;
+                    return false;
+                }
+
+                $('diagnostic_package_id').value = String(packageId);
+
+                try {
+                    const packageRes = await apiJSON(`/diagnostic-packages/${encodeURIComponent(packageId)}`);
+                    const pkg = packageRes && packageRes.data;
+                    const providerFromPackage = normalizeProvider(pkg && pkg.diagnostic_provider);
+                    if (providerFromPackage && providerFromPackage !== PROVIDER) {
+                        console.warn('Package provider is', providerFromPackage, '— form is configured for', PROVIDER);
+                    }
+                } catch (err) {
+                    // Package lookup is informational; Healthians + package id from engagement are enough to continue
+                    console.warn('Could not load diagnostic package details', err);
+                }
+
+                $('provider').value = PROVIDER;
+                engagementReady = true;
+                return true;
+            }
+
             (async function init() {
                 try {
                     const res = await fetch('/api/config/minimum_days_ahead');
@@ -1572,6 +1932,13 @@
                 const min = cal.minDate();
                 cal.view = new Date(min.getFullYear(), min.getMonth(), 1);
                 cal.render();
+
+                try {
+                    await loadEngagementContext();
+                } catch (err) {
+                    showFlash(err.message || 'We couldn’t load your booking details. Please check the link and try again.', true);
+                    submitBtn.disabled = true;
+                }
             })();
             cal.render();
         })();
