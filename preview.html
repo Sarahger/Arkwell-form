@@ -143,15 +143,14 @@
 
         .hero-lede {
             margin: 16px 0 0;
-            max-width: 560px;
-            font-size: 18px;
+            /* One line on tablet and desktop: size scales down slightly on narrow tablets */
+            white-space: nowrap;
+            font-size: clamp(15px, calc((100vw - 48px) / 40), 18px);
             color: rgba(248, 241, 231, .88);
         }
 
         .hero-lede strong { color: var(--linen); font-weight: 700; }
 
-        /* One sentence per line on tablet and desktop */
-        .hero-lede > span { display: block; }
 
         .hero-note {
             display: inline-flex;
@@ -891,7 +890,8 @@
             .hero { padding: 28px var(--gutter) 112px; }
             .brand { padding-bottom: 22px; }
             .hero-copy { padding-top: 24px; }
-            .hero-lede { font-size: 16px; }
+            .hero-lede { font-size: 16px; white-space: normal; }
+            .hero-lede > span { display: block; }
             .hero-note { display: flex; width: 100%; align-items: flex-start; font-size: 13.5px; }
             .hero-note svg { margin-top: 1px; }
             main { margin-top: -80px; }
@@ -999,16 +999,23 @@
         .g-hero-copy { padding-top: 30px; }
         .g-eyebrow { margin: 0 0 12px; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--butter); }
         .g-hero h1 { margin: 0; font-family: var(--font-head); font-weight: 400; text-transform: uppercase; font-size: clamp(40px, 7vw, 64px); line-height: .95; color: var(--linen); }
-        .g-lede { margin: 14px 0 0; max-width: 600px; font-size: 18px; color: rgba(248, 241, 231, .88); }
+        .g-lede { margin: 14px 0 0; white-space: nowrap; font-size: clamp(15px, calc((100vw - 48px) / 40), 18px); color: rgba(248, 241, 231, .88); }
 
-        .g-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 30px; }
-        .g-fact { padding: 16px; border-radius: 16px; background: rgba(248, 241, 231, .08); border: 1px solid rgba(248, 241, 231, .16); }
-        .g-fact b { display: block; font-family: var(--font-head); font-weight: 400; font-size: 30px; line-height: 1; color: var(--butter); text-transform: uppercase; white-space: nowrap; }
-        .g-fact span { display: block; margin-top: 6px; font-size: 14px; color: rgba(248, 241, 231, .85); }
+        .g-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 32px; }
+        .g-fact {
+            position: relative; display: flex; flex-direction: column;
+            padding: 18px 18px 20px; border-radius: 18px; overflow: hidden;
+            background: rgba(42, 20, 24, .30);
+            border: 1px solid rgba(248, 241, 231, .12);
+        }
+        .g-fact-ico { display: grid; place-items: center; width: 40px; height: 40px; margin-bottom: 16px; border-radius: 12px; background: rgba(244, 223, 139, .14); color: var(--butter); }
+        .g-fact-ico svg { width: 20px; height: 20px; }
+        .g-fact b { display: block; font-family: var(--font-head); font-weight: 400; font-size: 34px; line-height: 1; color: var(--butter); text-transform: uppercase; white-space: nowrap; }
+        .g-fact > span:last-child { display: block; margin-top: 8px; font-size: 14px; line-height: 1.45; color: rgba(248, 241, 231, .78); text-wrap: balance; }
 
         .g-section { padding: 56px 0 8px; }
         .g-h2 { margin: 0 0 8px; font-family: var(--font-head); font-weight: 400; text-transform: uppercase; font-size: 36px; line-height: 1; color: var(--sangria); }
-        .g-sub { margin: 0 0 28px; max-width: 620px; color: var(--ink-70); font-size: 17px; }
+        .g-sub { margin: 0 0 28px; color: var(--ink-70); font-size: 17px; }
 
         /* Journey */
         .g-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; }
@@ -1139,9 +1146,12 @@
             .g-hero { padding: 22px 0 40px; }
             .g-top { flex-direction: column; text-align: center; }
             .g-hero-copy { text-align: center; }
-            .g-lede { font-size: 16px; margin-left: auto; margin-right: auto; }
+            .g-lede { font-size: 16px; white-space: normal; max-width: 340px; margin-left: auto; margin-right: auto; }
             .g-fact { text-align: left; }
-            .g-fact b { font-size: 26px; }
+            .g-fact { padding: 16px 14px 18px; }
+            .g-fact-ico { width: 36px; height: 36px; margin-bottom: 14px; }
+            .g-fact b { font-size: 27px; }
+            .g-fact > span:last-child { font-size: 13.5px; }
             .g-section { padding-top: 40px; }
             .g-h2 { font-size: 30px; }
             .g-step { padding: 24px 20px; }
@@ -1467,14 +1477,14 @@
             <div class="g-hero-copy">
                 <p class="g-eyebrow">Bio-AI Health Check</p>
                 <h1>What to expect</h1>
-                <p class="g-lede">Everything that happens before, during and after your health check, from fasting the night before to your doctor and nutrition consult in the SuperShyft app.</p>
+                <p class="g-lede">Every step, from fasting the night before to your doctor and nutrition consult in the app.</p>
             </div>
 
             <div class="g-facts">
-                <div class="g-fact"><b>10–12 hrs</b><span>Fasting before your sample</span></div>
-                <div class="g-fact"><b>71 tests</b><span>Full body check, with vitamins</span></div>
-                <div class="g-fact"><b>24–48 hrs</b><span>Until your Bio-AI report is ready</span></div>
-                <div class="g-fact"><b>In the app</b><span>Assessment, report and consults in SuperShyft</span></div>
+                <div class="g-fact"><span class="g-fact-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span><b>10–12 hrs</b><span>Fasting before your sample</span></div>
+                <div class="g-fact"><span class="g-fact-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg></span><b>71 tests</b><span>Full body check, with vitamins</span></div>
+                <div class="g-fact"><span class="g-fact-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M8 18v-2"/><path d="M12 18v-4"/><path d="M16 18v-6"/></svg></span><b>24–48 hrs</b><span>Until your <span class="g-nowrap">Bio-AI</span> report is ready</span></div>
+                <div class="g-fact"><span class="g-fact-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg></span><b>In the app</b><span>Assessment, report and consults in SuperShyft</span></div>
             </div>
         </div>
     </div>
@@ -1482,7 +1492,7 @@
     <div class="g-wrap">
         <section class="g-section" aria-labelledby="g-journey">
             <h2 class="g-h2" id="g-journey">Your journey, step by step</h2>
-            <p class="g-sub">Six simple steps. Most of it happens in the SuperShyft app, so you can do it from home, at your own pace.</p>
+            <p class="g-sub">Six simple steps. Most of it happens in the SuperShyft app, at your own pace.</p>
 
             <ol class="g-steps">
                 <li class="g-step g-pair">

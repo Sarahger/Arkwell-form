@@ -141,15 +141,14 @@
 
         .hero-lede {
             margin: 16px 0 0;
-            max-width: 560px;
-            font-size: 18px;
+            /* One line on tablet and desktop: size scales down slightly on narrow tablets */
+            white-space: nowrap;
+            font-size: clamp(15px, calc((100vw - 48px) / 40), 18px);
             color: rgba(248, 241, 231, .88);
         }
 
         .hero-lede strong { color: var(--linen); font-weight: 700; }
 
-        /* One sentence per line on tablet and desktop */
-        .hero-lede > span { display: block; }
 
         .hero-note {
             display: inline-flex;
@@ -889,7 +888,8 @@
             .hero { padding: 28px var(--gutter) 112px; }
             .brand { padding-bottom: 22px; }
             .hero-copy { padding-top: 24px; }
-            .hero-lede { font-size: 16px; }
+            .hero-lede { font-size: 16px; white-space: normal; }
+            .hero-lede > span { display: block; }
             .hero-note { display: flex; width: 100%; align-items: flex-start; font-size: 13.5px; }
             .hero-note svg { margin-top: 1px; }
             main { margin-top: -80px; }
