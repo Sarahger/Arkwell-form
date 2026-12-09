@@ -47,6 +47,10 @@ Change `bookableDays` in `index.html` to widen or narrow the window.
   `index.html` loads each family with its own `<link>`: Fontshare returns the wrong font when both are in one request.
 - The ARKWELL wordmark is set in Tanker. Swap in the official logo file when available.
 
+## Tests in the package
+
+The guide lists the 8 test groups in the package, 71 tests in all: Liver Profile (12), Kidney Function with K (12), Thyroid Profile (3), Lipid Profile (9), Complete Hemogram (25), Vitamin Profile (2), Diabetes Profile Pro (3) and Iron Studies with Ferritin (5). Update `what-to-expect.html` if the package changes.
+
 ## Support
 
 The form and the guide both point people to support@supershyft.com for questions about bookings, reports and consults.
@@ -57,5 +61,4 @@ These are placeholders until the real details are in:
 
 - Every step on `what-to-expect.html` now uses real screens or simple timelines: the booking form (step 1), the 5 assessment sections (step 4), the SuperShyft app home screen shown as two screens, top and scrolled (step 5), and Consult Experts in SuperCare (step 6). If the app design changes, replace the matching file in `images/`.
 - Rescheduling is described as Profile → Appointments in the SuperShyft app.
-- The list of tests under "What's tested" is a sample. Replace it with the actual package list.
 - The consent wording and the "who sees your results" list should be checked by whoever owns privacy and legal.

@@ -137,11 +137,16 @@
         .g-flow li div span { display: block; margin-top: 2px; font-size: 13.5px; line-height: 1.35; color: var(--ink-70); }
 
         /* Tests */
-        .g-tests { display: flex; flex-wrap: wrap; gap: 10px; }
-        .g-test { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; background: #fff; border: 1px solid var(--line); font-weight: 500; font-size: 15px; }
-        .g-test::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--sangria); }
-        .g-test.vit::before { background: var(--lagoon); }
-        .g-sample { margin: 14px 0 0; font-size: 13px; color: var(--ink-55); }
+        .g-total { display: flex; flex-wrap: wrap; gap: 10px 36px; margin-bottom: 12px; padding: 18px 24px; border-radius: 18px; background: var(--sangria); }
+        .g-total div { display: flex; align-items: baseline; gap: 8px; }
+        .g-total b { font-family: var(--font-head); font-weight: 400; font-size: 36px; line-height: 1; color: var(--butter); }
+        .g-total span { font-size: 15px; color: rgba(248, 241, 231, .88); }
+        .g-tests { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+        .g-test { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-radius: 18px; background: #fff; border: 1px solid var(--line); }
+        .g-test-count { display: flex; align-items: baseline; gap: 6px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--sangria); }
+        .g-test-count b { font-family: var(--font-head); font-weight: 400; font-size: 34px; line-height: 1; letter-spacing: 0; }
+        .g-test div b { display: block; font-size: 16px; line-height: 1.3; color: var(--ink); }
+        .g-test div span { display: block; margin-top: 4px; font-size: 14px; line-height: 1.4; color: var(--ink-70); }
 
         /* Manage + privacy */
         .g-two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
@@ -180,6 +185,7 @@
             .g-step.g-pair { grid-template-columns: minmax(0, 1fr); }
             .g-pair .g-shot { width: 200px; }
             .g-two { grid-template-columns: minmax(0, 1fr); }
+            .g-tests { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
 
         @media (max-width: 640px) {
@@ -195,6 +201,11 @@
             .g-step h3 { font-size: 24px; }
             .g-shot, .g-pair .g-shot { width: min(62vw, 220px); }
             .g-panel { padding: 22px 20px; }
+            .g-test { padding: 14px; gap: 8px; }
+            .g-test div b { font-size: 15px; }
+            .g-test div span { font-size: 13px; }
+            .g-total { gap: 10px 22px; padding: 16px 18px; }
+            .g-total b { font-size: 30px; }
             .g-cta { padding: 32px 20px; }
             .g-cta a { width: 100%; }
             .g-foot { flex-direction: column; text-align: center; }
@@ -227,7 +238,7 @@
 
             <div class="g-facts">
                 <div class="g-fact"><b>10–12 hrs</b><span>Fasting before your sample</span></div>
-                <div class="g-fact"><b>Full body</b><span>Blood tests, with vitamins</span></div>
+                <div class="g-fact"><b>71 tests</b><span>Full body check, with vitamins</span></div>
                 <div class="g-fact"><b>24–48 hrs</b><span>Until your Bio-AI report is ready</span></div>
                 <div class="g-fact"><b>In the app</b><span>Assessment, report and consults in SuperShyft</span></div>
             </div>
@@ -393,19 +404,22 @@
 
         <section class="g-section" aria-labelledby="g-tested">
             <h2 class="g-h2" id="g-tested">What's tested</h2>
-            <p class="g-sub">One home blood sample covers a full body package, with vitamin levels included.</p>
-            <div class="g-tests">
-                <span class="g-test">Complete blood count</span>
-                <span class="g-test">Blood sugar (HbA1c)</span>
-                <span class="g-test">Cholesterol (lipid profile)</span>
-                <span class="g-test">Liver function</span>
-                <span class="g-test">Kidney function</span>
-                <span class="g-test">Thyroid</span>
-                <span class="g-test vit">Vitamin D</span>
-                <span class="g-test vit">Vitamin B12</span>
-                <span class="g-test">Iron</span>
+            <p class="g-sub">One home blood sample covers a full body check: 71 tests across 8 groups, including vitamins and iron.</p>
+            <div class="g-total">
+                <div><b>71</b><span>tests</span></div>
+                <div><b>8</b><span>test groups</span></div>
+                <div><b>1</b><span>blood sample, taken at home</span></div>
             </div>
-            <p class="g-sample">Sample list for illustration. The final list of tests in the package will be added here.</p>
+            <ul class="g-tests">
+                <li class="g-test"><span class="g-test-count"><b>12</b>tests</span><div><b>Liver Profile</b><span>How well your liver is working</span></div></li>
+                <li class="g-test"><span class="g-test-count"><b>12</b>tests</span><div><b>Kidney Function</b><span>How well your kidneys work, including potassium</span></div></li>
+                <li class="g-test"><span class="g-test-count"><b>3</b>tests</span><div><b>Thyroid Profile</b><span>Your thyroid hormone levels</span></div></li>
+                <li class="g-test"><span class="g-test-count"><b>9</b>tests</span><div><b>Lipid Profile</b><span>Cholesterol and other blood fats</span></div></li>
+                <li class="g-test"><span class="g-test-count"><b>25</b>tests</span><div><b>Complete Hemogram</b><span>Red cells, white cells and platelets</span></div></li>
+                <li class="g-test"><span class="g-test-count"><b>2</b>tests</span><div><b>Vitamin Profile</b><span>Key vitamin levels</span></div></li>
+                <li class="g-test"><span class="g-test-count"><b>3</b>tests</span><div><b>Diabetes Profile Pro</b><span>Your blood sugar levels</span></div></li>
+                <li class="g-test"><span class="g-test-count"><b>5</b>tests</span><div><b>Iron Studies with Ferritin</b><span>Your iron levels and iron stores</span></div></li>
+            </ul>
         </section>
 
         <section class="g-section" aria-label="Your booking and your data">
