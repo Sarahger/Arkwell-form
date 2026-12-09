@@ -1012,11 +1012,18 @@
                 view: new Date(),
                 selected: null,
                 minDaysAhead: 2,
+                bookableDays: 7, // only this many days, starting from the first bookable day, can be picked
 
                 minDate() {
                     const d = new Date();
                     d.setHours(0, 0, 0, 0);
                     d.setDate(d.getDate() + this.minDaysAhead);
+                    return d;
+                },
+
+                maxDate() {
+                    const d = this.minDate();
+                    d.setDate(d.getDate() + this.bookableDays - 1);
                     return d;
                 },
 
@@ -1026,12 +1033,15 @@
                     const m = this.view.getMonth();
                     const today = new Date(); today.setHours(0, 0, 0, 0);
                     const min = this.minDate();
+                    const max = this.maxDate();
 
                     $('monthYear').textContent = this.view.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
 
                     // Don't let people page back into months that are entirely unavailable
                     const minMonth = new Date(min.getFullYear(), min.getMonth(), 1);
                     $('prevMonth').disabled = new Date(y, m, 1) <= minMonth;
+                    const maxMonth = new Date(max.getFullYear(), max.getMonth(), 1);
+                    $('nextMonth').disabled = new Date(y, m, 1) >= maxMonth;
 
                     const first = new Date(y, m, 1);
                     const start = new Date(first);
@@ -1050,7 +1060,7 @@
                         btn.setAttribute('aria-label', day.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }));
 
                         if (day.getMonth() !== m) { btn.classList.add('other-month'); btn.tabIndex = -1; btn.setAttribute('aria-hidden', 'true'); }
-                        if (day < min) btn.disabled = true;
+                        if (day < min || day > max) btn.disabled = true;
                         else btn.addEventListener('click', () => this.select(day));
                         if (day.getTime() === today.getTime()) btn.classList.add('today');
                         if (this.selected && day.getTime() === this.selected.getTime()) {
@@ -1176,8 +1186,7 @@
                 if (field === 'appointment_date') {
                     if (!value) return 'Please pick a date.';
                     const d = new Date(value + 'T00:00:00');
-                    const today = new Date(); today.setHours(0, 0, 0, 0);
-                    return d < today ? 'That date has passed. Please pick another.' : '';
+                    return d < cal.minDate() || d > cal.maxDate() ? 'Please pick one of the available dates.' : '';
                 }
                 if (field === 'time_slot') return value ? '' : (dateInput.value ? 'Please pick a time slot.' : 'Pick a date first, then a time slot.');
 

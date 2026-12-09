@@ -30,6 +30,13 @@ Fields posted:
 All fields are required. Validation matches the previous form:
 names are letters only, phone is a 10-digit number or `+CC-number`, pincode is 6 digits.
 
+## Booking window
+
+Only 7 days can be picked in the calendar, starting from the first bookable day
+(today + `minimum_days_ahead` from the server). With the default of 2 days,
+on the 9th the 11th to the 17th are open and every other date is disabled.
+Change `bookableDays` in `index.html` to widen or narrow the window.
+
 ## Brand
 
 - Colours: Sangria `#6B1E2E`, Butter `#F4DF8B` (only on Sangria), Linen `#F8F1E7`, Ink `#2A1418`, Lagoon `#1E5468`
