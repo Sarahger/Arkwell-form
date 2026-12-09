@@ -535,7 +535,13 @@
         });
     })();
 </script>
-<!--GUIDE-END-->
+<script>
+        // Keep the booking link (e.g. ?engagement_code=...) on the way back to the form
+        if (location.search) {
+            document.querySelectorAll('a[href="index.html"]').forEach(function (a) { a.setAttribute('href', 'index.html' + location.search); });
+        }
+    </script>
+    <!--GUIDE-END-->
 </body>
 
 </html>

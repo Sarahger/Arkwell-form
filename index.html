@@ -1246,6 +1246,35 @@
             let slotRequest = 0;
             let engagementReady = false;
 
+            /* ---------------- Draft: keep what was entered while the tab is open ---------------- */
+            // Saved in this browser tab only (sessionStorage), so the details survive a trip
+            // to the "What to expect" page and back. Cleared once the booking goes through.
+            const DRAFT_KEY = 'arkwell-booking-draft';
+            const DRAFT_FIELDS = ['first_name', 'last_name', 'phone', 'email', 'age', 'address_line1', 'address_line2', 'city', 'state', 'pin_code', 'country'];
+            let draftEnabled = true;
+            let restoringSlot = ''; // slot to re-select once the saved date's slots have loaded
+
+            function saveDraft() {
+                if (!draftEnabled) return;
+                const d = {};
+                DRAFT_FIELDS.forEach((id) => { d[id] = $(id).value; });
+                const g = form.querySelector('input[name=gender]:checked');
+                d.gender = g ? g.value : '';
+                d.consent = $('consent').checked;
+                d.date = dateInput.value;
+                d.slot = slotInput.value || restoringSlot;
+                try { sessionStorage.setItem(DRAFT_KEY, JSON.stringify(d)); } catch (e) { /* storage off: nothing to keep */ }
+            }
+
+            function readDraft() {
+                try { return JSON.parse(sessionStorage.getItem(DRAFT_KEY) || 'null'); } catch (e) { return null; }
+            }
+
+            function clearDraft() {
+                draftEnabled = false;
+                try { sessionStorage.removeItem(DRAFT_KEY); } catch (e) { /* ignore */ }
+            }
+
             const API_BASE = 'https://api.supershyft.com';
             const PROVIDER = 'healthians';
             const DEFAULT_ENGAGEMENT_CODE = 'FZYOJ4G3';
@@ -1382,6 +1411,7 @@
                     this.render();
                     loadTimeSlots(iso);
                     validateAll();
+                    saveDraft();
                 }
             };
 
@@ -1559,8 +1589,15 @@
                         selectedSlotLabel = btn.dataset.label;
                         touched.add('time_slot');
                         validateAll();
+                        saveDraft();
                     });
                 });
+
+                if (restoringSlot) {
+                    const saved = [...slotsBox.querySelectorAll('.slot-button:not(.disabled)')].find((b) => b.dataset.time === restoringSlot);
+                    restoringSlot = '';
+                    if (saved) saved.click();
+                }
             }
 
             /* ---------------- Validation (same rules as before) ---------------- */
@@ -1808,6 +1845,7 @@
 
                 try {
                     await submitOnboard();
+                    clearDraft();
                     showBookingSuccess();
                 } catch (err) {
                     resetSubmitButton();
@@ -1829,6 +1867,39 @@
             // Show flash message if the server filled one in
             const flashText = $('flashMessage');
             if (flashText.textContent.trim()) flashText.closest('.flash').hidden = false;
+
+            /* ---------------- Restore the draft ---------------- */
+            form.addEventListener('input', saveDraft);
+            form.addEventListener('change', saveDraft);
+            window.addEventListener('pagehide', saveDraft);
+
+            const draft = readDraft();
+            if (draft) {
+                DRAFT_FIELDS.forEach((id) => {
+                    if (typeof draft[id] === 'string' && draft[id] !== '') { $(id).value = draft[id]; touched.add(id); }
+                });
+                if (draft.gender === 'M' || draft.gender === 'F') {
+                    form.querySelector(`input[name=gender][value="${draft.gender}"]`).checked = true;
+                    touched.add('gender');
+                }
+                if (draft.consent === true) { $('consent').checked = true; touched.add('consent'); }
+                validateAll();
+            }
+
+            function restoreDraftDate() {
+                const m = draft && typeof draft.date === 'string' && draft.date.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+                if (!m) return;
+                const day = new Date(+m[1], +m[2] - 1, +m[3]);
+                if (day < cal.minDate() || day > cal.maxDate()) return; // that date can no longer be booked
+                restoringSlot = typeof draft.slot === 'string' ? draft.slot : '';
+                cal.view = new Date(day.getFullYear(), day.getMonth(), 1);
+                cal.select(day);
+            }
+
+            // Keep the booking link (e.g. ?engagement_code=...) when visiting the guide and coming back
+            if (location.search) {
+                document.querySelectorAll('a[href="what-to-expect.html"]').forEach((a) => { a.setAttribute('href', 'what-to-expect.html' + location.search); });
+            }
 
             /* ---------------- Init: engagement → package ---------------- */
             async function loadEngagementContext() {
@@ -1894,7 +1965,7 @@
                 cal.render();
 
                 try {
-                    await loadEngagementContext();
+                    if (await loadEngagementContext()) restoreDraftDate();
                 } catch (err) {
                     showFlash(err.message || 'We couldn’t load your booking details. Please check the link and try again.', true);
                     submitBtn.disabled = true;
